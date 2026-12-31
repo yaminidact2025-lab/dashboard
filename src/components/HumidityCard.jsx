@@ -176,9 +176,8 @@ export default function HumidityCard({ telemetry, history }) {
       style={{
         borderColor:
           state.key === 'critical'
-            ? 'rgba(59, 130, 246, 0.6)'
-            : 'rgba(56, 189, 248, 0.38)',
-        boxShadow: `0 16px 44px -16px ${state.glow}, inset 0 1px 0 rgba(255,255,255,0.1)`,
+            ? 'rgba(37, 99, 235, 0.38)'
+            : 'rgba(13, 148, 136, 0.24)',
       }}
     >
       <div
@@ -186,14 +185,14 @@ export default function HumidityCard({ telemetry, history }) {
         style={{
           background:
             state.key === 'critical'
-              ? 'radial-gradient(circle at 50% 42%, rgba(37,99,235,0.3), rgba(6,182,212,0.12) 60%, transparent 80%)'
-              : 'radial-gradient(circle at 50% 42%, rgba(14,165,233,0.22), rgba(34,211,238,0.08) 60%, transparent 82%)',
+              ? 'radial-gradient(circle at 50% 42%, rgba(59,130,246,0.16), rgba(219,234,254,0.22) 60%, transparent 80%)'
+              : 'radial-gradient(circle at 50% 42%, rgba(14,165,233,0.14), rgba(224,242,254,0.18) 60%, transparent 82%)',
         }}
       />
 
       <canvas
         ref={canvasRef}
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
         aria-hidden="true"
       />
 
@@ -201,14 +200,14 @@ export default function HumidityCard({ telemetry, history }) {
         {/* Header */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-500/18 text-sky-200 shadow-[0_0_18px_rgba(14,165,233,0.35)]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-sky-600">
               <Droplets className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-200/75">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-600">
                 Water World Orb
               </p>
-              <h3 className="text-sm font-bold text-white">SHT31 Humidity</h3>
+              <h3 className="text-sm font-bold text-[#263A45]">SHT31 Humidity</h3>
             </div>
           </div>
 
@@ -244,18 +243,18 @@ export default function HumidityCard({ telemetry, history }) {
             />
 
             {/* Liquid Filled Inner Glass Sphere */}
-            <div className="absolute h-[108px] w-[108px] overflow-hidden rounded-full border border-sky-300/25 bg-[#041022]/85 shadow-[inset_0_0_24px_rgba(14,165,233,0.28)]">
+            <div className="absolute h-[108px] w-[108px] overflow-hidden rounded-full border border-sky-200 bg-sky-50/85 shadow-[inset_0_2px_16px_rgba(2,132,199,0.16)]">
               <div
                 className="absolute inset-x-0 bottom-0 transition-all duration-700 ease-out"
                 style={{
                   height: `${pct}%`,
                   background:
                     state.key === 'critical'
-                      ? 'linear-gradient(180deg, rgba(56,189,248,0.58), rgba(37,99,235,0.75))'
-                      : 'linear-gradient(180deg, rgba(103,232,249,0.42), rgba(2,132,199,0.62))',
+                      ? 'linear-gradient(180deg, rgba(14,165,233,0.6), rgba(37,99,235,0.72))'
+                      : 'linear-gradient(180deg, rgba(20,184,166,0.42), rgba(2,132,199,0.58))',
                 }}
               >
-                <div className="absolute -top-1.5 inset-x-0 h-3 rounded-full bg-cyan-200/40 blur-[2px] animate-orb-breathe" />
+                <div className="absolute -top-1.5 inset-x-0 h-3 rounded-full bg-white/45 blur-[2px] animate-orb-breathe" />
               </div>
             </div>
 
@@ -263,24 +262,17 @@ export default function HumidityCard({ telemetry, history }) {
             <svg viewBox="0 0 156 156" className="relative h-[156px] w-[156px] -rotate-90">
               <defs>
                 <linearGradient id="humOrbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#67e8f9" />
+                  <stop offset="0%" stopColor="#14b8a6" />
                   <stop offset="50%" stopColor="#0ea5e9" />
-                  <stop offset="100%" stopColor="#3b82f6" />
+                  <stop offset="100%" stopColor="#0284c7" />
                 </linearGradient>
-                <filter id="humOrbGlow" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="3.5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
               </defs>
               <circle
                 cx="78"
                 cy="78"
                 r={radius}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.08)"
+                stroke="rgba(15, 118, 110, 0.12)"
                 strokeWidth="10"
               />
               <circle
@@ -293,22 +285,21 @@ export default function HumidityCard({ telemetry, history }) {
                 strokeLinecap="round"
                 strokeDasharray={circumference}
                 strokeDashoffset={dashOffset}
-                filter="url(#humOrbGlow)"
                 style={{ transition: 'stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1)' }}
               />
             </svg>
 
             {/* Center Humidity Percentage */}
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="font-mono font-tabular text-3xl font-extrabold text-white drop-shadow-[0_2px_10px_rgba(4,9,22,0.9)]">
+              <span className="font-mono font-tabular text-3xl font-extrabold text-[#263A45]">
                 {hasHumidity ? Math.round(humidity) : '--'}
-                <span className="text-base text-cyan-200">%</span>
+                <span className="text-base text-sky-700">%</span>
               </span>
-              <span className="mt-0.5 flex items-center gap-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-100">
+              <span className="mt-0.5 flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wider text-[#087F83]">
                 <TrendIcon className="h-3 w-3" />
                 {trend}
               </span>
-              <span className="mt-0.5 text-[9px] uppercase tracking-widest text-sky-200/75">
+              <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-widest text-[#64748B]">
                 Relative RH
               </span>
             </div>
@@ -316,10 +307,10 @@ export default function HumidityCard({ telemetry, history }) {
         </div>
 
         {/* Mini Sparkline */}
-        <div className="rounded-xl border border-white/8 bg-slate-950/45 p-2.5">
+        <div className="rounded-xl border border-[#D1E9E5] bg-[#DDF5F1]/35 p-2.5">
           <div className="mb-1 flex items-center justify-between text-[10px]">
-            <span className="font-semibold text-sky-100">{state.label}</span>
-            <span className="text-slate-400">SHT31</span>
+            <span className="font-bold text-[#263A45]">{state.label}</span>
+            <span className="font-semibold text-[#087F83]">SHT31</span>
           </div>
           <div className="h-10 w-full">
             {history.length > 2 ? (
@@ -327,14 +318,14 @@ export default function HumidityCard({ telemetry, history }) {
                 <AreaChart data={history.slice(-14)}>
                   <defs>
                     <linearGradient id="humSpark" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#38bdf8" stopOpacity={0.5} />
-                      <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#087F83" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <Area
                     type="monotone"
                     dataKey="humidity"
-                    stroke="#38bdf8"
+                    stroke="#0284c7"
                     strokeWidth={2}
                     fill="url(#humSpark)"
                     isAnimationActive={false}
@@ -342,7 +333,7 @@ export default function HumidityCard({ telemetry, history }) {
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex h-full items-center justify-center text-[10px] text-slate-500">
+              <div className="flex h-full items-center justify-center text-[10px] text-slate-400">
                 Waiting for trend...
               </div>
             )}
@@ -350,8 +341,8 @@ export default function HumidityCard({ telemetry, history }) {
         </div>
 
         {state.warning && state.warningText && (
-          <div className="flex items-center gap-2 rounded-xl border border-blue-400/45 bg-blue-500/20 px-3 py-2 text-[11px] font-medium text-blue-100">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+          <div className="flex items-center gap-2 rounded-xl border border-blue-300 bg-blue-50 px-3 py-2 text-[11px] font-semibold text-blue-800">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-blue-600" />
             <span>{state.warningText}</span>
           </div>
         )}

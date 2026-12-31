@@ -36,26 +36,9 @@ export default function RadarOccupancyCard({
     <section
       className="glass-card rounded-3xl p-5 overflow-hidden transition-all duration-500 h-full"
       style={{
-        borderColor: isDetected
-          ? 'rgba(16, 185, 129, 0.5)'
-          : isOffline
-          ? 'rgba(100, 116, 139, 0.3)'
-          : 'rgba(34, 211, 238, 0.28)',
-        boxShadow: isDetected
-          ? '0 16px 46px -16px rgba(16, 185, 129, 0.52), 0 0 42px -24px rgba(34, 211, 238, 0.5), inset 0 1px 0 rgba(255,255,255,0.1)'
-          : undefined,
+        borderColor: isDetected ? '#087F83' : '#D1E9E5',
       }}
     >
-      {/* Subtle emerald/cyan nebula */}
-      <div
-        className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full blur-3xl animate-orb-breathe"
-        style={{
-          background: isDetected
-            ? 'radial-gradient(circle, rgba(16,185,129,0.28), transparent 70%)'
-            : 'radial-gradient(circle, rgba(34,211,238,0.18), transparent 70%)',
-        }}
-      />
-
       <div className="relative z-10 flex h-full flex-col justify-between gap-4">
         {/* Header */}
         <div className="flex items-start justify-between gap-2">
@@ -63,17 +46,17 @@ export default function RadarOccupancyCard({
             <div
               className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-500 ${
                 isDetected
-                  ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.42)]'
-                  : 'border-cyan-400/35 bg-cyan-500/14 text-cyan-200'
+                  ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
+                  : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
               }`}
             >
               <Radar className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200/75">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#087F83]">
                 Live Holographic Radar
               </p>
-              <h3 className="text-sm font-bold text-white sm:text-base">
+              <h3 className="text-sm font-bold text-[#263A45] sm:text-base">
                 Smart Detection · {radarModel}
               </h3>
             </div>
@@ -82,15 +65,15 @@ export default function RadarOccupancyCard({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
               isDetected
-                ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
+                ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
                 : isOffline
-                ? 'border-amber-400/35 bg-amber-500/15 text-amber-200'
-                : 'border-slate-500/40 bg-slate-800/50 text-slate-300'
+                ? 'border-amber-300 bg-amber-50 text-amber-800'
+                : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
             }`}
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                isDetected ? 'animate-pulse bg-emerald-300' : isOffline ? 'bg-amber-300' : 'bg-slate-400'
+                isDetected ? 'animate-pulse bg-[#087F83]' : isOffline ? 'bg-amber-500' : 'bg-[#64748B]'
               }`}
             />
             {isDetected ? 'DETECTED' : isOffline ? 'OFFLINE' : 'NOT DETECTED'}
@@ -225,7 +208,7 @@ export default function RadarOccupancyCard({
               className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border transition-all ${
                 isDetected
                   ? 'border-emerald-200/80 bg-gradient-to-br from-emerald-400/40 to-teal-500/30 text-white shadow-[0_0_24px_rgba(16,185,129,0.75)]'
-                  : 'border-cyan-400/40 bg-slate-900/90 text-cyan-300'
+                  : 'border-[#D1E9E5]/45 bg-[#263A45]/90 text-[#DDF5F1]'
               }`}
             >
               {isDetected ? (
@@ -239,12 +222,12 @@ export default function RadarOccupancyCard({
 
         {/* Metrics Footer */}
         <div className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-xl border border-white/8 bg-slate-950/55 p-3">
-            <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
-              <Users className="h-3 w-3 text-emerald-400" />
+          <div className="rounded-xl border border-[#D1E9E5] bg-[#DDF5F1]/35 p-3">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+              <Users className="h-3 w-3 text-[#087F83]" />
               People Count
             </div>
-            <p className="mt-1 font-mono font-tabular text-xl font-bold text-white">
+            <p className="mt-1 font-mono font-tabular text-xl font-bold text-[#263A45]">
               {isOffline
                 ? '--'
                 : count !== null
@@ -253,7 +236,7 @@ export default function RadarOccupancyCard({
                 ? 'N/A'
                 : 'Unsupported'}
             </p>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-[#64748B]">
               {!radarProvidesCount
                 ? 'Presence-only sensor'
                 : count !== null
@@ -262,18 +245,18 @@ export default function RadarOccupancyCard({
             </p>
           </div>
 
-          <div className="rounded-xl border border-white/8 bg-slate-950/55 p-3">
-            <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+          <div className="rounded-xl border border-[#D1E9E5] bg-[#DDF5F1]/35 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               Radar Link
             </div>
             <p
               className={`mt-1 text-sm font-bold ${
-                isDemo || connectionStatus === 'connected' ? 'text-emerald-300' : 'text-rose-300'
+                isDemo || connectionStatus === 'connected' ? 'text-[#087F83]' : 'text-rose-700'
               }`}
             >
               {isDemo ? 'Demo Active' : connectionStatus === 'connected' ? 'Online' : 'Offline'}
             </p>
-            <p className="mt-0.5 text-[10px] text-slate-400">
+            <p className="mt-0.5 text-[10px] text-[#64748B]">
               {isDetected ? 'Active scan lock' : 'Idle sweep mode'}
             </p>
           </div>

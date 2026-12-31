@@ -1,6 +1,7 @@
 /**
  * State classification helpers for SHT31 Temperature, SHT31 Humidity,
  * Smart AC Airflow, Energy Load, and mmWave Radar Occupancy.
+ * Palette tuned for crisp industrial Teal & White UI contrast.
  */
 
 export function getTemperatureState(temp) {
@@ -11,9 +12,9 @@ export function getTemperatureState(temp) {
       shortLabel: 'Offline',
       accent: '#64748b',
       secondary: '#475569',
-      glow: 'rgba(100, 116, 139, 0.25)',
-      bgTint: 'rgba(15, 23, 42, 0.4)',
-      badgeClass: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+      glow: 'rgba(100, 116, 139, 0.16)',
+      bgTint: 'rgba(241, 245, 249, 0.7)',
+      badgeClass: 'bg-slate-100 text-slate-600 border-slate-300',
       warning: false,
       description: 'Waiting for SHT31 temperature reading',
     };
@@ -23,11 +24,11 @@ export function getTemperatureState(temp) {
       key: 'cold',
       label: 'Freezing / Cold',
       shortLabel: 'Cold',
-      accent: '#38bdf8',
-      secondary: '#fb923c',
-      glow: 'rgba(56, 189, 248, 0.45)',
-      bgTint: 'rgba(14, 116, 144, 0.22)',
-      badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-400/35',
+      accent: '#0284c7',
+      secondary: '#0ea5e9',
+      glow: 'rgba(2, 132, 199, 0.22)',
+      bgTint: 'rgba(224, 242, 254, 0.5)',
+      badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
       warning: temp < 14,
       warningText: temp < 14 ? 'Low temperature alert — frost risk' : null,
       description: 'Falling snowflakes & frosty atmosphere',
@@ -38,13 +39,13 @@ export function getTemperatureState(temp) {
       key: 'cool',
       label: 'Cool Breeze',
       shortLabel: 'Cool',
-      accent: '#fb923c',
-      secondary: '#22d3ee',
-      glow: 'rgba(251, 146, 60, 0.35)',
-      bgTint: 'rgba(34, 211, 238, 0.14)',
-      badgeClass: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/35',
+      accent: '#087F83',
+      secondary: '#066669',
+      glow: 'rgba(8, 127, 131, 0.16)',
+      bgTint: 'rgba(221, 245, 241, 0.55)',
+      badgeClass: 'bg-[#DDF5F1] text-[#087F83] border-[#D1E9E5]',
       warning: false,
-      description: 'Gentle cool breeze & soft cyan particles',
+      description: 'Gentle cool breeze & crisp teal particles',
     };
   }
   if (temp <= 30) {
@@ -52,13 +53,13 @@ export function getTemperatureState(temp) {
       key: 'comfort',
       label: 'Optimal Comfort',
       shortLabel: 'Comfortable',
-      accent: '#fb923c',
+      accent: '#ea580c',
       secondary: '#f59e0b',
-      glow: 'rgba(251, 146, 60, 0.45)',
-      bgTint: 'rgba(249, 115, 22, 0.12)',
-      badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-400/35',
+      glow: 'rgba(234, 88, 12, 0.18)',
+      bgTint: 'rgba(255, 237, 213, 0.42)',
+      badgeClass: 'bg-orange-50 text-orange-700 border-orange-200',
       warning: false,
-      description: 'Balanced warm-orange climate with gentle air drift',
+      description: 'Balanced warm-orange climate with gentle drift',
     };
   }
   if (temp <= 35) {
@@ -66,11 +67,11 @@ export function getTemperatureState(temp) {
       key: 'warm',
       label: 'Warm / Heat Waves',
       shortLabel: 'Warm',
-      accent: '#f97316',
-      secondary: '#fb923c',
-      glow: 'rgba(249, 115, 22, 0.62)',
-      bgTint: 'rgba(234, 88, 12, 0.2)',
-      badgeClass: 'bg-orange-500/20 text-orange-200 border-orange-400/50',
+      accent: '#ea580c',
+      secondary: '#f97316',
+      glow: 'rgba(234, 88, 12, 0.26)',
+      bgTint: 'rgba(255, 237, 213, 0.65)',
+      badgeClass: 'bg-orange-100 text-orange-800 border-orange-300',
       warning: true,
       warningText: 'Elevated ambient temperature — consider cooling',
       description: 'Warm orange glow, heat waves & rising embers',
@@ -80,14 +81,14 @@ export function getTemperatureState(temp) {
     key: 'hot',
     label: 'High Heat Warning',
     shortLabel: 'Critical Heat',
-    accent: '#ff5500',
-    secondary: '#ef4444',
-    glow: 'rgba(239, 68, 68, 0.65)',
-    bgTint: 'rgba(220, 38, 38, 0.22)',
-    badgeClass: 'bg-red-500/20 text-red-200 border-red-400/55',
+    accent: '#dc2626',
+    secondary: '#ea580c',
+    glow: 'rgba(220, 38, 38, 0.26)',
+    bgTint: 'rgba(254, 226, 226, 0.55)',
+    badgeClass: 'bg-red-50 text-red-700 border-red-300',
     warning: true,
     warningText: 'Critical temperature (>35°C) — immediate cooling advised',
-    description: 'Intense thermal surge & red/orange warning glow',
+    description: 'Intense thermal surge & red-orange warning glow',
   };
 }
 
@@ -98,8 +99,8 @@ export function getHumidityState(humidity) {
       label: 'Sensor Offline',
       shortLabel: 'Offline',
       accent: '#64748b',
-      glow: 'rgba(100, 116, 139, 0.22)',
-      badgeClass: 'bg-slate-500/15 text-slate-300 border-slate-500/30',
+      glow: 'rgba(100, 116, 139, 0.16)',
+      badgeClass: 'bg-slate-100 text-slate-600 border-slate-300',
       warning: false,
       description: 'Waiting for SHT31 humidity reading',
     };
@@ -109,9 +110,9 @@ export function getHumidityState(humidity) {
       key: 'dry',
       label: 'Dry Atmosphere',
       shortLabel: 'Dry',
-      accent: '#38bdf8',
-      glow: 'rgba(56, 189, 248, 0.25)',
-      badgeClass: 'bg-sky-500/15 text-sky-200 border-sky-400/30',
+      accent: '#0284c7',
+      glow: 'rgba(2, 132, 199, 0.16)',
+      badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
       warning: humidity < 22,
       warningText: humidity < 22 ? 'Very dry air — static & comfort warning' : null,
       description: 'Very few suspended water particles',
@@ -122,9 +123,9 @@ export function getHumidityState(humidity) {
       key: 'light',
       label: 'Fresh & Balanced',
       shortLabel: 'Fresh',
-      accent: '#22d3ee',
-      glow: 'rgba(34, 211, 238, 0.35)',
-      badgeClass: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/35',
+      accent: '#0891b2',
+      glow: 'rgba(8, 145, 178, 0.18)',
+      badgeClass: 'bg-cyan-50 text-cyan-700 border-cyan-200',
       warning: false,
       description: 'Light floating water droplets',
     };
@@ -134,9 +135,9 @@ export function getHumidityState(humidity) {
       key: 'moderate',
       label: 'Optimal Moisture',
       shortLabel: 'Moderate',
-      accent: '#06b6d4',
-      glow: 'rgba(6, 182, 212, 0.45)',
-      badgeClass: 'bg-teal-500/15 text-teal-200 border-teal-400/35',
+      accent: '#087F83',
+      glow: 'rgba(8, 127, 131, 0.18)',
+      badgeClass: 'bg-[#DDF5F1] text-[#087F83] border-[#D1E9E5]',
       warning: false,
       description: 'Moderate moisture with gentle floating droplets',
     };
@@ -147,8 +148,8 @@ export function getHumidityState(humidity) {
       label: 'Dense Moisture',
       shortLabel: 'Humid',
       accent: '#0284c7',
-      glow: 'rgba(2, 132, 199, 0.52)',
-      badgeClass: 'bg-blue-500/20 text-blue-200 border-blue-400/45',
+      glow: 'rgba(2, 132, 199, 0.24)',
+      badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
       warning: true,
       warningText: 'High humidity — dehumidification recommended',
       description: 'Dense droplets & atmospheric mist',
@@ -158,9 +159,9 @@ export function getHumidityState(humidity) {
     key: 'critical',
     label: 'Heavy Moisture Alert',
     shortLabel: 'Very Humid',
-    accent: '#2563eb',
-    glow: 'rgba(37, 99, 235, 0.65)',
-    badgeClass: 'bg-indigo-500/25 text-indigo-100 border-indigo-400/55',
+    accent: '#1d4ed8',
+    glow: 'rgba(29, 78, 216, 0.26)',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-300',
     warning: true,
     warningText: 'Humidity >85% — condensation & mold risk alert',
     description: 'Heavy moisture cascade & condensation warning',
@@ -174,8 +175,8 @@ export function getAirflowState(airflow, acStatus) {
       label: 'Standby',
       speedFactor: 0,
       particleCount: 0,
-      accent: '#475569',
-      badgeClass: 'bg-slate-600/20 text-slate-300 border-slate-500/35',
+      accent: '#64748b',
+      badgeClass: 'bg-slate-100 text-slate-600 border-slate-300',
     };
   }
   const value = typeof airflow === 'number' ? Math.max(0, Math.min(100, airflow)) : 0;
@@ -185,8 +186,8 @@ export function getAirflowState(airflow, acStatus) {
       label: 'Idle',
       speedFactor: 0.25,
       particleCount: 10,
-      accent: '#38bdf8',
-      badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+      accent: '#0284c7',
+      badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
     };
   }
   if (value < 38) {
@@ -195,8 +196,8 @@ export function getAirflowState(airflow, acStatus) {
       label: 'LOW AIRFLOW',
       speedFactor: 0.75,
       particleCount: 28,
-      accent: '#7dd3fc',
-      badgeClass: 'bg-sky-500/15 text-sky-200 border-sky-400/35',
+      accent: '#0891b2',
+      badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
     };
   }
   if (value < 72) {
@@ -205,8 +206,8 @@ export function getAirflowState(airflow, acStatus) {
       label: 'MEDIUM AIRFLOW',
       speedFactor: 1.55,
       particleCount: 54,
-      accent: '#22d3ee',
-      badgeClass: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/45',
+      accent: '#087F83',
+      badgeClass: 'bg-[#DDF5F1] text-[#087F83] border-[#D1E9E5]',
     };
   }
   return {
@@ -214,8 +215,8 @@ export function getAirflowState(airflow, acStatus) {
     label: 'HIGH AIRFLOW',
     speedFactor: 2.7,
     particleCount: 92,
-    accent: '#00f5d4',
-    badgeClass: 'bg-teal-400/20 text-teal-100 border-teal-300/55',
+    accent: '#066669',
+    badgeClass: 'bg-[#087F83] text-[#FFFFFF] border-[#087F83]',
   };
 }
 

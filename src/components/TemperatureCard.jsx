@@ -238,11 +238,10 @@ export default function TemperatureCard({ telemetry, history }) {
       style={{
         borderColor:
           state.key === 'hot'
-            ? 'rgba(239, 68, 68, 0.58)'
+            ? 'rgba(220, 38, 38, 0.38)'
             : state.key === 'cold'
-            ? 'rgba(56, 189, 248, 0.5)'
-            : 'rgba(251, 146, 60, 0.45)',
-        boxShadow: `0 16px 44px -16px ${state.glow}, inset 0 1px 0 rgba(255,255,255,0.1)`,
+            ? 'rgba(2, 132, 199, 0.32)'
+            : 'rgba(234, 88, 12, 0.28)',
       }}
     >
       {/* Dynamic tinted backdrop */}
@@ -251,18 +250,18 @@ export default function TemperatureCard({ telemetry, history }) {
         style={{
           background:
             state.key === 'cold'
-              ? 'radial-gradient(circle at 50% 42%, rgba(56,189,248,0.24), rgba(10,18,36,0.1) 62%, transparent 80%)'
+              ? 'radial-gradient(circle at 50% 42%, rgba(56,189,248,0.16), rgba(224,242,254,0.2) 60%, transparent 80%)'
               : state.key === 'cool'
-              ? 'radial-gradient(circle at 50% 42%, rgba(34,211,238,0.2), rgba(249,115,22,0.1) 65%, transparent 82%)'
+              ? 'radial-gradient(circle at 50% 42%, rgba(20,184,166,0.14), rgba(204,251,241,0.18) 60%, transparent 82%)'
               : state.key === 'hot'
-              ? 'radial-gradient(circle at 50% 42%, rgba(239,68,68,0.32), rgba(249,115,22,0.2) 52%, transparent 80%)'
-              : 'radial-gradient(circle at 50% 42%, rgba(251,146,60,0.26), rgba(245,158,11,0.1) 58%, transparent 82%)',
+              ? 'radial-gradient(circle at 50% 42%, rgba(239,68,68,0.16), rgba(254,226,226,0.2) 55%, transparent 80%)'
+              : 'radial-gradient(circle at 50% 42%, rgba(251,146,60,0.15), rgba(255,237,213,0.22) 58%, transparent 82%)',
         }}
       />
 
       <canvas
         ref={canvasRef}
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
         aria-hidden="true"
       />
 
@@ -271,23 +270,23 @@ export default function TemperatureCard({ telemetry, history }) {
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div
-              className="flex h-10 w-10 items-center justify-center rounded-xl border shadow-[0_0_18px_rgba(249,115,22,0.35)]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border"
               style={{
-                borderColor: state.key === 'cold' ? 'rgba(56,189,248,0.45)' : 'rgba(251,146,60,0.48)',
-                background: state.key === 'cold' ? 'rgba(14,165,233,0.18)' : 'rgba(249,115,22,0.2)',
+                borderColor: state.key === 'cold' ? 'rgba(2,132,199,0.28)' : 'rgba(234,88,12,0.28)',
+                background: state.key === 'cold' ? '#e0f2fe' : '#fff7ed',
               }}
             >
               {state.key === 'cold' ? (
-                <Snowflake className="h-5 w-5 text-sky-200" />
+                <Snowflake className="h-5 w-5 text-sky-600" />
               ) : (
-                <Thermometer className="h-5 w-5 text-amber-200" />
+                <Thermometer className="h-5 w-5 text-orange-600" />
               )}
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-orange-200/75">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-600">
                 Temperature Orb
               </p>
-              <h3 className="text-sm font-bold text-white">SHT31 Climate</h3>
+              <h3 className="text-sm font-bold text-[#263A45]">SHT31 Climate</h3>
             </div>
           </div>
 
@@ -382,8 +381,8 @@ export default function TemperatureCard({ telemetry, history }) {
                 cx="78"
                 cy="78"
                 r={radius}
-                fill="rgba(10, 14, 28, 0.78)"
-                stroke="rgba(255, 255, 255, 0.08)"
+                fill="rgba(255, 255, 255, 0.94)"
+                stroke="rgba(15, 118, 110, 0.12)"
                 strokeWidth="10"
                 strokeDasharray={`${circumference * 0.78} ${circumference}`}
                 strokeLinecap="round"
@@ -398,22 +397,21 @@ export default function TemperatureCard({ telemetry, history }) {
                 strokeDasharray={circumference}
                 strokeDashoffset={dashOffset}
                 strokeLinecap="round"
-                filter="url(#tempOrbGlow)"
                 style={{ transition: 'stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1)' }}
               />
             </svg>
 
             {/* Center Temperature Readout */}
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="font-mono font-tabular text-3xl font-extrabold text-white">
+              <span className="font-mono font-tabular text-3xl font-extrabold text-[#263A45]">
                 {hasTemp ? temp.toFixed(1) : '--'}
-                <span className="text-base text-amber-300">°C</span>
+                <span className="text-base text-orange-600">°C</span>
               </span>
-              <span className="mt-0.5 flex items-center gap-0.5 text-[10px] font-semibold uppercase tracking-wider text-orange-200">
+              <span className="mt-0.5 flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-600">
                 <TrendIcon className="h-3 w-3" />
                 {trend}
               </span>
-              <span className="mt-0.5 text-[9px] uppercase tracking-widest text-slate-400">
+              <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-widest text-[#64748B]">
                 Room Temp
               </span>
             </div>
@@ -421,10 +419,10 @@ export default function TemperatureCard({ telemetry, history }) {
         </div>
 
         {/* Mini Sparkline & Description */}
-        <div className="rounded-xl border border-white/8 bg-slate-950/45 p-2.5">
+        <div className="rounded-xl border border-[#D1E9E5] bg-[#DDF5F1]/35 p-2.5">
           <div className="mb-1 flex items-center justify-between text-[10px]">
-            <span className="font-semibold text-orange-100">{state.label}</span>
-            <span className="text-slate-400">SHT31</span>
+            <span className="font-bold text-[#263A45]">{state.label}</span>
+            <span className="font-semibold text-[#087F83]">SHT31</span>
           </div>
           <div className="h-10 w-full">
             {history.length > 2 ? (
@@ -432,14 +430,14 @@ export default function TemperatureCard({ telemetry, history }) {
                 <AreaChart data={history.slice(-14)}>
                   <defs>
                     <linearGradient id="tempSpark" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#fb923c" stopOpacity={0.5} />
+                      <stop offset="5%" stopColor="#f97316" stopOpacity={0.35} />
                       <stop offset="95%" stopColor="#fbbf24" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <Area
                     type="monotone"
                     dataKey="temperature"
-                    stroke="#fbbf24"
+                    stroke="#ea580c"
                     strokeWidth={2}
                     fill="url(#tempSpark)"
                     isAnimationActive={false}
@@ -447,7 +445,7 @@ export default function TemperatureCard({ telemetry, history }) {
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex h-full items-center justify-center text-[10px] text-slate-500">
+              <div className="flex h-full items-center justify-center text-[10px] text-slate-400">
                 Collecting trend...
               </div>
             )}
@@ -455,8 +453,8 @@ export default function TemperatureCard({ telemetry, history }) {
         </div>
 
         {state.warning && state.warningText && (
-          <div className="flex items-center gap-2 rounded-xl border border-orange-400/45 bg-orange-500/20 px-3 py-2 text-[11px] font-medium text-orange-100">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-orange-300" />
+          <div className="flex items-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-3 py-2 text-[11px] font-semibold text-orange-800">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-orange-600" />
             <span>{state.warningText}</span>
           </div>
         )}

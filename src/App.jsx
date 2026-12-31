@@ -287,16 +287,16 @@ export default function App() {
         intensity={config.snowIntensity}
       />
 
-      {/* Desktop Sidebar matching Energix E-badge identity */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-teal-400/12 bg-[#040a14]/88 backdrop-blur-xl lg:flex lg:sticky lg:top-0 lg:h-screen">
+      {/* Desktop Sidebar — crisp industrial white rail with deep-teal accents */}
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#D1E9E5] bg-[#FFFFFF] shadow-[4px_0_24px_-16px_rgba(38,58,69,0.1)] lg:flex lg:sticky lg:top-0 lg:h-screen z-30">
         {/* Energix Brand Mark */}
-        <div className="flex items-center gap-3 border-b border-white/8 px-5 py-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-300 via-teal-400 to-emerald-500 shadow-[0_0_26px_rgba(45,212,191,0.45)]">
-            <span className="text-xl font-black tracking-tight text-[#041016]">E</span>
+        <div className="flex items-center gap-3 border-b border-[#D1E9E5] px-5 py-5">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#087F83] shadow-[0_6px_16px_-6px_rgba(8,127,131,0.45)]">
+            <span className="text-xl font-black tracking-tight text-[#FFFFFF]">E</span>
           </div>
           <div>
-            <h1 className="text-sm font-extrabold tracking-wide text-white">ENERGIX</h1>
-            <p className="text-[10px] font-medium uppercase tracking-widest text-teal-300/80">
+            <h1 className="text-sm font-extrabold tracking-wide text-[#263A45]">ENERGIX</h1>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-[#087F83]">
               AC Energy Monitor
             </p>
           </div>
@@ -312,20 +312,20 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`group flex cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
+                className={`group flex cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ${
                   active
-                    ? 'border border-teal-300/35 bg-gradient-to-r from-teal-500/22 to-emerald-500/10 text-white shadow-[0_0_22px_-8px_rgba(45,212,191,0.5)]'
-                    : 'border border-transparent text-slate-400 hover:border-white/8 hover:bg-white/5 hover:text-slate-100'
+                    ? 'bg-[#087F83] text-[#FFFFFF] shadow-[0_6px_14px_-6px_rgba(8,127,131,0.42)] hover:bg-[#066669]'
+                    : 'text-[#64748B] hover:bg-[#DDF5F1] hover:text-[#087F83]'
                 }`}
               >
                 <Icon
                   className={`h-4.5 w-4.5 transition-colors ${
-                    active ? 'text-teal-300' : 'text-slate-500 group-hover:text-teal-300'
+                    active ? 'text-[#FFFFFF]' : 'text-[#087F83]/70 group-hover:text-[#087F83]'
                   }`}
                 />
                 <span>{item.label}</span>
                 {active && (
-                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-teal-300 shadow-[0_0_8px_#2dd4bf]" />
+                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#FFFFFF]/90" />
                 )}
               </button>
             );
@@ -333,23 +333,23 @@ export default function App() {
         </nav>
 
         {/* Sidebar Connection Footer */}
-        <div className="border-t border-white/8 p-4">
-          <div className="rounded-xl border border-white/8 bg-slate-950/65 p-3">
+        <div className="border-t border-[#D1E9E5] p-4">
+          <div className="rounded-xl border border-[#D1E9E5] bg-[#DDF5F1]/65 p-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium text-slate-400">Data Source</span>
+              <span className="text-[11px] font-semibold text-[#263A45]">Data Source</span>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                   isDemo
-                    ? 'bg-amber-500/20 text-amber-200'
+                    ? 'bg-amber-100 text-amber-800 border border-amber-200'
                     : connectionStatus === 'connected'
-                    ? 'bg-emerald-500/20 text-emerald-200'
-                    : 'bg-rose-500/20 text-rose-200'
+                    ? 'bg-[#FFFFFF] text-[#087F83] border border-[#D1E9E5]'
+                    : 'bg-rose-100 text-rose-800 border border-rose-200'
                 }`}
               >
                 {isDemo ? 'Demo' : connectionStatus}
               </span>
             </div>
-            <p className="mt-1.5 truncate font-mono text-[10px] text-slate-400">
+            <p className="mt-1.5 truncate font-mono text-[10px] text-[#64748B]">
               {isDemo
                 ? 'Interactive Simulator'
                 : config.mode === 'live-ws'
@@ -359,7 +359,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleUpdateConfig({ mode: isDemo ? 'live-ws' : 'demo' })}
-              className="mt-2.5 w-full cursor-pointer rounded-lg border border-teal-400/30 bg-teal-500/12 px-2.5 py-1.5 text-[11px] font-semibold text-teal-200 transition hover:bg-teal-500/22"
+              className="mt-2.5 w-full cursor-pointer rounded-lg border border-[#087F83]/25 bg-[#087F83] px-2.5 py-1.5 text-[11px] font-semibold text-[#FFFFFF] shadow-xs transition hover:bg-[#066669]"
             >
               {isDemo ? 'Switch to Live Hardware' : 'Return to Demo Mode'}
             </button>
@@ -371,21 +371,21 @@ export default function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-black/65 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#263A45]/35 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative flex h-full w-64 flex-col border-r border-teal-400/20 bg-[#050d17] p-4 shadow-2xl">
+          <aside className="relative flex h-full w-64 flex-col border-r border-[#D1E9E5] bg-[#FFFFFF] p-4 shadow-2xl">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-300 to-emerald-500">
-                  <span className="text-base font-black text-[#041016]">E</span>
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#087F83]">
+                  <span className="text-base font-black text-[#FFFFFF]">E</span>
                 </div>
-                <span className="text-sm font-extrabold tracking-wide text-white">ENERGIX</span>
+                <span className="text-sm font-extrabold tracking-wide text-[#263A45]">ENERGIX</span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#DDF5F1] hover:text-[#087F83]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -402,10 +402,10 @@ export default function App() {
                       setActiveTab(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                       active
-                        ? 'border border-teal-300/40 bg-teal-500/20 text-white'
-                        : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                        ? 'bg-[#087F83] text-[#FFFFFF] shadow-sm hover:bg-[#066669]'
+                        : 'text-[#64748B] hover:bg-[#DDF5F1] hover:text-[#087F83]'
                     }`}
                   >
                     <Icon className="h-4.5 w-4.5" />
@@ -420,26 +420,26 @@ export default function App() {
 
       {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Header matching screenshot (`WORKSPACE / OVERVIEW`, `Energy Overview`, `LIVE MONITORING`, clock/date) */}
-        <header className="sticky top-0 z-30 border-b border-white/8 bg-[#040a14]/78 px-4 py-4 backdrop-blur-xl sm:px-6">
+        {/* Top Header */}
+        <header className="sticky top-0 z-30 border-b border-[#D1E9E5] bg-[#FFFFFF]/95 px-4 py-4 backdrop-blur-xl sm:px-6">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-slate-900/70 text-slate-200 lg:hidden"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83] lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#087F83]">
                   {currentNav.eyebrow}
                 </p>
-                <h2 className="truncate text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                <h2 className="truncate text-xl font-extrabold tracking-tight text-[#263A45] sm:text-2xl">
                   {currentNav.heading}
                 </h2>
-                <p className="hidden text-xs text-slate-400 sm:block">{currentNav.sub}</p>
+                <p className="hidden text-xs text-[#64748B] sm:block">{currentNav.sub}</p>
               </div>
             </div>
 
@@ -452,15 +452,15 @@ export default function App() {
                   }
                   className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
                     config.snowEffectEnabled
-                      ? 'border-sky-300/50 bg-sky-500/20 text-sky-100 shadow-[0_0_16px_rgba(56,189,248,0.35)]'
-                      : 'border-white/12 bg-slate-900/70 text-slate-400 hover:text-sky-200'
+                      ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
+                      : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B] hover:bg-[#DDF5F1]/60 hover:text-[#087F83]'
                   }`}
                   title="Toggle Snowfall Effect"
                   aria-pressed={config.snowEffectEnabled}
                 >
                   <Snowflake
                     className={`h-3.5 w-3.5 ${
-                      config.snowEffectEnabled ? 'text-sky-200 animate-spin' : 'text-slate-500'
+                      config.snowEffectEnabled ? 'text-[#087F83] animate-spin' : 'text-[#64748B]'
                     }`}
                     style={config.snowEffectEnabled ? { animationDuration: '9s' } : undefined}
                   />
@@ -469,44 +469,44 @@ export default function App() {
 
                 <div
                   className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider ${
-                  isDemo
-                    ? 'border-amber-400/40 bg-amber-500/15 text-amber-200'
-                    : connectionStatus === 'connected'
-                    ? 'border-teal-400/40 bg-teal-500/15 text-teal-200'
-                    : 'border-rose-400/40 bg-rose-500/15 text-rose-200'
-                }`}
-              >
-                <span className="relative flex h-2 w-2">
-                  {(isDemo || connectionStatus === 'connected') && (
+                    isDemo
+                      ? 'border-amber-200 bg-amber-50 text-amber-800'
+                      : connectionStatus === 'connected'
+                      ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
+                      : 'border-rose-300 bg-rose-50 text-rose-700'
+                  }`}
+                >
+                  <span className="relative flex h-2 w-2">
+                    {(isDemo || connectionStatus === 'connected') && (
+                      <span
+                        className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
+                          isDemo ? 'bg-amber-500' : 'bg-[#087F83]'
+                        }`}
+                      />
+                    )}
                     <span
-                      className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
-                        isDemo ? 'bg-amber-300' : 'bg-teal-300'
+                      className={`relative inline-flex h-2 w-2 rounded-full ${
+                        isDemo
+                          ? 'bg-amber-500'
+                          : connectionStatus === 'connected'
+                          ? 'bg-[#087F83]'
+                          : 'bg-rose-500'
                       }`}
                     />
-                  )}
-                  <span
-                    className={`relative inline-flex h-2 w-2 rounded-full ${
-                      isDemo
-                        ? 'bg-amber-300'
-                        : connectionStatus === 'connected'
-                        ? 'bg-teal-300'
-                        : 'bg-rose-400'
-                    }`}
-                  />
-                </span>
-                {isDemo
-                  ? 'DEMO MONITORING'
-                  : connectionStatus === 'connected'
-                  ? 'LIVE MONITORING'
-                  : connectionStatus.toUpperCase()}
+                  </span>
+                  {isDemo
+                    ? 'DEMO MONITORING'
+                    : connectionStatus === 'connected'
+                    ? 'LIVE MONITORING'
+                    : connectionStatus.toUpperCase()}
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-[11px] text-slate-400">
-                <span className="font-mono font-semibold text-white">{formattedClock}</span>
+              <div className="flex items-center gap-3 text-[11px] text-[#64748B]">
+                <span className="font-mono font-semibold text-[#263A45]">{formattedClock}</span>
                 <span>{formattedDate}</span>
                 <span className="hidden items-center gap-1 sm:inline-flex">
-                  <Clock className="h-3 w-3 text-teal-300" />
+                  <Clock className="h-3 w-3 text-[#087F83]" />
                   {formatRelativeTime(telemetry.timestamp)}
                 </span>
               </div>
@@ -516,9 +516,9 @@ export default function App() {
 
         {/* Offline Warning Banner */}
         {!isDemo && connectionStatus !== 'connected' && (
-          <div className="mx-4 mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-400/40 bg-rose-500/15 px-4 py-2.5 text-xs text-rose-100 sm:mx-6">
+          <div className="mx-4 mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-800 sm:mx-6">
             <div className="flex items-center gap-2">
-              <WifiOff className="h-4 w-4 shrink-0 text-rose-300" />
+              <WifiOff className="h-4 w-4 shrink-0 text-rose-600" />
               <span>
                 <strong>Sensor Offline:</strong>{' '}
                 {connectionError || 'Waiting for live ESP32-S3 JSON telemetry.'} Missing sensor
@@ -528,7 +528,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setReconnectNonce((n) => n + 1)}
-              className="cursor-pointer rounded-lg border border-rose-300/40 bg-rose-500/20 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-rose-500/30"
+              className="cursor-pointer rounded-lg border border-rose-300 bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
             >
               Retry Now
             </button>
@@ -570,9 +570,9 @@ export default function App() {
           )}
         </main>
 
-        {/* Footer matching screenshot */}
-        <footer className="border-t border-white/8 px-4 py-5 sm:px-6">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">
+        {/* Footer */}
+        <footer className="border-t border-[#D1E9E5] bg-[#FFFFFF] px-4 py-5 sm:px-6">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
             <span>ENERGIX · INTELLIGENT ENERGY MANAGEMENT</span>
             <span>POWERED BY ESP32-S3</span>
           </div>
@@ -582,12 +582,12 @@ export default function App() {
       {/* Live Toast Notification */}
       {toast && (
         <div
-          className={`fixed right-5 bottom-5 z-50 rounded-xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-xl transition-all ${
+          className={`fixed right-5 bottom-5 z-50 rounded-xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl transition-all ${
             toast.tone === 'success'
-              ? 'border-emerald-400/45 bg-emerald-950/90 text-emerald-100'
+              ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
               : toast.tone === 'alert'
-              ? 'border-rose-400/45 bg-rose-950/90 text-rose-100'
-              : 'border-teal-400/40 bg-slate-950/92 text-teal-100'
+              ? 'border-rose-300 bg-rose-50 text-rose-900'
+              : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#263A45]'
           }`}
         >
           {toast.message}

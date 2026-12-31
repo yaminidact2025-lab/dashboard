@@ -96,18 +96,18 @@ export default function SnowfallOverlay({ enabled = true, intensity = 'medium' }
         }
 
         const color = f.icyTint
-          ? `rgba(186, 238, 255, ${f.alpha})`
-          : `rgba(241, 249, 255, ${f.alpha})`;
+          ? `rgba(8, 127, 131, ${f.alpha * 0.4})`
+          : `rgba(100, 116, 139, ${f.alpha * 0.28})`;
 
         if (f.isCrystal) {
           ctx.save();
           ctx.translate(f.x, f.y);
           ctx.rotate(f.rotation);
           ctx.strokeStyle = color;
-          ctx.lineWidth = 1.05;
+          ctx.lineWidth = 1.1;
           ctx.lineCap = 'round';
-          ctx.shadowColor = 'rgba(125, 211, 252, 0.7)';
-          ctx.shadowBlur = 7;
+          ctx.shadowColor = 'rgba(8, 127, 131, 0.2)';
+          ctx.shadowBlur = 4;
           drawCrystal(ctx, f.r);
           ctx.restore();
         } else {
@@ -115,8 +115,8 @@ export default function SnowfallOverlay({ enabled = true, intensity = 'medium' }
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fillStyle = color;
           if (f.r > 2.4) {
-            ctx.shadowColor = 'rgba(103, 232, 249, 0.6)';
-            ctx.shadowBlur = 6;
+            ctx.shadowColor = 'rgba(8, 127, 131, 0.18)';
+            ctx.shadowBlur = 4;
           }
           ctx.fill();
           ctx.shadowBlur = 0;

@@ -6,22 +6,22 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="glass-card rounded-2xl border-amber-400/25 px-4 py-3">
+    <div className="glass-card rounded-2xl border-[#D1E9E5] px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-500/15 text-amber-300">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]">
             <SlidersHorizontal className="h-4 w-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-amber-200 uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#263A45] uppercase tracking-wider">
                 Demo Mode Simulator
               </span>
-              <span className="hidden rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-200/90 sm:inline">
+              <span className="hidden rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800 sm:inline">
                 No Hardware Connected
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#64748B]">
               Test temperature, humidity, AC airflow speed &amp; mmWave radar presence live
             </p>
           </div>
@@ -33,7 +33,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
               key={key}
               type="button"
               onClick={() => onApplyPreset(key)}
-              className="cursor-pointer rounded-lg border border-white/10 bg-slate-900/70 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-teal-400/45 hover:bg-teal-500/15 hover:text-white"
+              className="cursor-pointer rounded-lg border border-[#D1E9E5] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-[#263A45] transition hover:border-[#087F83] hover:bg-[#DDF5F1] hover:text-[#087F83]"
             >
               {preset.label}
             </button>
@@ -41,7 +41,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="ml-1 inline-flex cursor-pointer items-center gap-1 rounded-lg border border-teal-400/35 bg-teal-500/15 px-2.5 py-1 text-[11px] font-semibold text-teal-200 transition hover:bg-teal-500/25"
+            className="ml-1 inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#087F83] px-2.5 py-1 text-[11px] font-semibold text-[#FFFFFF] shadow-xs transition hover:bg-[#066669]"
           >
             <Play className="h-3 w-3" />
             Tune
@@ -51,12 +51,12 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
       </div>
 
       {expanded && (
-        <div className="mt-4 grid grid-cols-1 gap-4 border-t border-white/10 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[#D1E9E5] pt-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Temperature */}
           <label className="flex flex-col gap-1.5 text-xs">
             <div className="flex justify-between">
-              <span className="text-orange-200">Temperature (SHT31)</span>
-              <span className="font-mono font-semibold text-orange-300">
+              <span className="font-semibold text-[#263A45]">Temperature (SHT31)</span>
+              <span className="font-mono font-bold text-orange-600">
                 {(telemetry.temperature ?? 27.9).toFixed(1)}°C
               </span>
             </div>
@@ -69,7 +69,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
               onChange={(e) => onPatchTelemetry({ temperature: parseFloat(e.target.value) })}
               className="cyber-slider cyber-slider-orange w-full"
             />
-            <div className="flex justify-between text-[10px] text-slate-500">
+            <div className="flex justify-between text-[10px] text-[#64748B]">
               <span>Snow &lt;18°</span>
               <span>Comfort</span>
               <span>Heat &gt;35°</span>
@@ -79,8 +79,8 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
           {/* Humidity */}
           <label className="flex flex-col gap-1.5 text-xs">
             <div className="flex justify-between">
-              <span className="text-cyan-200">Humidity (SHT31)</span>
-              <span className="font-mono font-semibold text-cyan-300">
+              <span className="font-semibold text-[#263A45]">Humidity (SHT31)</span>
+              <span className="font-mono font-bold text-sky-600">
                 {Math.round(telemetry.humidity ?? 62)}%
               </span>
             </div>
@@ -93,7 +93,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
               onChange={(e) => onPatchTelemetry({ humidity: parseInt(e.target.value, 10) })}
               className="cyber-slider w-full"
             />
-            <div className="flex justify-between text-[10px] text-slate-500">
+            <div className="flex justify-between text-[10px] text-[#64748B]">
               <span>Dry &lt;30%</span>
               <span>Optimal</span>
               <span>Mist &gt;85%</span>
@@ -103,10 +103,10 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
           {/* Airflow */}
           <label className="flex flex-col gap-1.5 text-xs">
             <div className="flex justify-between">
-              <span className="flex items-center gap-1 text-teal-200">
-                <Wind className="h-3 w-3" /> AC Airflow
+              <span className="flex items-center gap-1 font-semibold text-[#263A45]">
+                <Wind className="h-3 w-3 text-[#087F83]" /> AC Airflow
               </span>
-              <span className="font-mono font-semibold text-teal-300">
+              <span className="font-mono font-bold text-[#087F83]">
                 {Math.round(telemetry.airflow ?? 0)}%
               </span>
             </div>
@@ -127,7 +127,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
               }}
               className="cyber-slider w-full"
             />
-            <div className="flex justify-between text-[10px] text-slate-500">
+            <div className="flex justify-between text-[10px] text-[#64748B]">
               <span>Low</span>
               <span>Medium</span>
               <span>High</span>
@@ -147,15 +147,15 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
               }}
               className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
                 telemetry.occupancy
-                  ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
-                  : 'border-slate-600/40 bg-slate-900/70 text-slate-300'
+                  ? 'border-[#087F83]/30 bg-[#DDF5F1] text-[#087F83]'
+                  : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B] hover:border-[#087F83] hover:text-[#087F83]'
               }`}
             >
               <Radar className="h-3.5 w-3.5" />
               {telemetry.occupancy ? 'Presence: DETECTED (Clear)' : 'Presence: EMPTY (Detect)'}
             </button>
 
-            <label className="flex items-center justify-between gap-2 text-[11px] text-slate-300">
+            <label className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#263A45]">
               <span>Energy:</span>
               <input
                 type="range"
@@ -166,7 +166,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
                 onChange={(e) => onPatchTelemetry({ energy_kwh: parseFloat(e.target.value) })}
                 className="cyber-slider flex-1"
               />
-              <span className="font-mono text-teal-300">
+              <span className="font-mono font-bold text-[#087F83]">
                 {(telemetry.energy_kwh ?? 0).toFixed(2)}
               </span>
             </label>
