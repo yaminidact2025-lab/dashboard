@@ -61,7 +61,7 @@ export default function AcAirflowCard({
               className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-500 ${
                 acStatus
                   ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
-                  : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
+                  : 'border-[#087F83]/15 bg-white/45 text-[#64748B]'
               }`}
             >
               <Wind className="h-5 w-5" />
@@ -81,7 +81,7 @@ export default function AcAirflowCard({
                   ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
                   : isOffline
                   ? 'border-amber-300 bg-amber-50 text-amber-800'
-                  : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
+                  : 'border-[#087F83]/15 bg-white/45 text-[#64748B]'
               }`}
             >
               {isOffline ? 'OFFLINE' : acStatus ? 'ON' : 'OFF'}
@@ -187,7 +187,7 @@ export default function AcAirflowCard({
               className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border p-0.5 transition-all duration-300 ${
                 acStatus
                   ? 'border-[#087F83] bg-[#087F83] hover:bg-[#066669]'
-                  : 'border-[#D1E9E5] bg-[#FFFFFF]'
+                  : 'border-[#087F83]/15 bg-white/45'
               } ${busy ? 'opacity-60 cursor-wait' : ''}`}
             >
               <span
@@ -201,13 +201,13 @@ export default function AcAirflowCard({
           </div>
 
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-xl border border-[#D1E9E5] bg-[#FFFFFF] p-2 text-center">
+            <div className="rounded-xl border border-white/55 bg-white/40 p-2 text-center backdrop-blur-xs">
               <p className="text-[9px] font-bold uppercase tracking-wider text-[#64748B]">Airflow</p>
               <p className="mt-0.5 font-mono text-xs font-bold text-[#263A45]">
                 {airflow !== null ? `${Math.round(airflow)}%` : '--'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#D1E9E5] bg-[#FFFFFF] p-2 text-center">
+            <div className="rounded-xl border border-white/55 bg-white/40 p-2 text-center backdrop-blur-xs">
               <p className="text-[9px] font-bold uppercase tracking-wider text-[#64748B]">Fan</p>
               <p className="mt-0.5 flex items-center justify-center gap-1 text-xs font-bold text-[#263A45]">
                 <Fan
@@ -221,7 +221,7 @@ export default function AcAirflowCard({
                 <span className="truncate">{fanSpeedLabel.split(' ')[0]}</span>
               </p>
             </div>
-            <div className="rounded-xl border border-[#D1E9E5] bg-[#FFFFFF] p-2 text-center">
+            <div className="rounded-xl border border-white/55 bg-white/40 p-2 text-center backdrop-blur-xs">
               <p className="text-[9px] font-bold uppercase tracking-wider text-[#64748B]">Mode</p>
               <p className="mt-0.5 truncate text-xs font-bold text-[#087F83]">
                 {!acStatus ? 'Idle' : temp !== null && temp > 26 ? 'Cool' : 'Eco'}

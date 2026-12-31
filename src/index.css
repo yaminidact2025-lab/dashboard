@@ -15,22 +15,26 @@
 }
 
 :root {
-  --bg-primary: #FFFFFF;
+  --bg-primary: #c9edf7;
   --brand-teal: #087F83;
   --brand-teal-hover: #066669;
   --mint-soft: #DDF5F1;
   --heading-navy: #263A45;
-  --text-body: #64748B;
-  --card-bg: #FFFFFF;
-  --card-border: #D1E9E5;
-  --shadow-card: 0 4px 20px -6px rgba(38, 58, 69, 0.08), 0 1px 3px rgba(8, 127, 131, 0.04);
-  --shadow-card-hover: 0 12px 28px -10px rgba(8, 127, 131, 0.16), 0 2px 6px rgba(38, 58, 69, 0.05);
+  --text-body: #475569;
+  --card-bg: rgba(232, 250, 252, 0.44);
+  --card-border: rgba(8, 127, 131, 0.18);
+  --shadow-card: 0 10px 32px -12px rgba(8, 127, 131, 0.18), 0 2px 8px rgba(15, 76, 92, 0.06);
+  --shadow-card-hover: 0 16px 38px -14px rgba(8, 127, 131, 0.28), 0 4px 12px rgba(15, 76, 92, 0.09);
 }
 
 @layer base {
   html,
   body {
-    background-color: var(--bg-primary);
+    background:
+      radial-gradient(ellipse 80% 60% at 88% 10%, rgba(34, 211, 238, 0.34) 0%, transparent 62%),
+      radial-gradient(ellipse 75% 60% at 10% 90%, rgba(45, 212, 191, 0.32) 0%, transparent 60%),
+      linear-gradient(135deg, #c9ecf8 0%, #bcece8 36%, #c6f0e3 68%, #d4f3f9 100%);
+    background-attachment: fixed;
     color: var(--heading-navy);
     font-family: var(--font-sans);
     overflow-x: hidden;
@@ -38,13 +42,18 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--card-border) var(--bg-primary);
+    scrollbar-color: rgba(8, 127, 131, 0.35) rgba(201, 237, 247, 0.6);
   }
 }
 
-/* Clean Pure White SaaS Background with Subtle Mint Accents */
+/* Full-Viewport Soft Icy-Blue, Cyan & Mint-Green Gradient for AC Airflow Waves */
 .app-bg {
-  background-color: var(--bg-primary);
+  background:
+    radial-gradient(ellipse 80% 60% at 90% 10%, rgba(56, 189, 248, 0.32) 0%, transparent 62%),
+    radial-gradient(ellipse 72% 58% at 12% 88%, rgba(45, 212, 191, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 58% 44% at 52% 46%, rgba(255, 255, 255, 0.32) 0%, transparent 72%),
+    linear-gradient(135deg, #c6eaf7 0%, #b9eae8 38%, #c4efe3 70%, #d3f2f9 100%);
+  background-attachment: fixed;
   min-height: 100vh;
 }
 
@@ -52,24 +61,169 @@
   background-image:
     linear-gradient(to right, rgba(8, 127, 131, 0.032) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(8, 127, 131, 0.032) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 44px 44px;
 }
 
-/* SaaS White Cards with Light Mint Grey Borders */
+/* Frosted Icy-Glass Cards so flowing airflow waves remain clearly visible behind every card */
 .glass-card {
   position: relative;
-  background-color: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--shadow-card);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(218, 246, 249, 0.34) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 0 0 1px rgba(8, 127, 131, 0.09);
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
+    background-color 0.25s ease,
     transform 0.25s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(8, 127, 131, 0.36);
-  box-shadow: var(--shadow-card-hover);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(222, 248, 250, 0.42) 100%
+  );
+  border-color: rgba(8, 127, 131, 0.34);
+  box-shadow:
+    var(--shadow-card-hover),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Animated AC Airflow Background Keyframes (pure GPU CSS/SVG) */
+@keyframes airflow-drift-rtl {
+  0% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-25%, -8px, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0px, 0);
+  }
+}
+
+@keyframes airflow-drift-rtl-diag {
+  0% {
+    transform: translate3d(0, 6px, 0);
+  }
+  50% {
+    transform: translate3d(-25%, -10px, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 6px, 0);
+  }
+}
+
+@keyframes airflow-glow-travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 650;
+  }
+}
+
+@keyframes airflow-sheen-sweep {
+  0% {
+    transform: translate3d(18%, -4%, 0) rotate(-14deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(-12%, 4%, 0) rotate(-14deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(18%, -4%, 0) rotate(-14deg);
+    opacity: 0.25;
+  }
+}
+
+.airflow-track {
+  will-change: transform;
+}
+
+.airflow-track-slow {
+  animation: airflow-drift-rtl 36s linear infinite;
+}
+
+.airflow-track-med {
+  animation: airflow-drift-rtl-diag 24s linear infinite;
+}
+
+.airflow-sheen {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  height: 36vh;
+  filter: blur(42px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.airflow-sheen-a {
+  top: 8%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 35%,
+    rgba(103, 232, 249, 0.28) 60%,
+    transparent 100%
+  );
+  animation: airflow-sheen-sweep 18s ease-in-out infinite;
+}
+
+.airflow-sheen-b {
+  bottom: 10%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(45, 212, 191, 0.24) 40%,
+    rgba(255, 255, 255, 0.5) 70%,
+    transparent 100%
+  );
+  animation: airflow-sheen-sweep 23s ease-in-out infinite reverse;
+}
+
+.airflow-glow-line {
+  animation: airflow-glow-travel 11s linear infinite;
+}
+
+.airflow-glow-1 {
+  animation-duration: 10.5s;
+}
+
+.airflow-glow-2 {
+  animation-duration: 13.5s;
+  animation-delay: -3.2s;
+}
+
+.airflow-glow-3 {
+  animation-duration: 9.8s;
+  animation-delay: -6.1s;
+}
+
+.airflow-glow-4 {
+  animation-duration: 12.6s;
+  animation-delay: -1.8s;
+}
+
+.airflow-glow-5 {
+  animation-duration: 11.4s;
+  animation-delay: -4.9s;
+}
+
+.airflow-glow-6 {
+  animation-duration: 14.2s;
+  animation-delay: -7.5s;
 }
 
 /* Semantic helper classes powered by CSS variables */
@@ -303,7 +457,12 @@ input[type="range"].cyber-slider-orange::-webkit-slider-thumb {
   .animate-orb-spin-fast,
   .animate-orb-spin-reverse,
   .animate-orb-breathe,
-  .animate-ripple-expand {
+  .animate-ripple-expand,
+  .airflow-track-slow,
+  .airflow-track-med,
+  .airflow-sheen-a,
+  .airflow-sheen-b,
+  .airflow-glow-line {
     animation: none !important;
   }
 }

@@ -6,7 +6,6 @@ import {
   Menu,
   Radar,
   Settings,
-  Snowflake,
   WifiOff,
   X,
 } from 'lucide-react';
@@ -23,7 +22,7 @@ import OverviewView from './views/OverviewView';
 import AnalyticsView from './views/AnalyticsView';
 import SmartDetectionView from './views/SmartDetectionView';
 import SettingsView from './views/SettingsView';
-import SnowfallOverlay from './components/SnowfallOverlay';
+import AirflowWavesBackground from './components/AirflowWavesBackground';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', eyebrow: 'WORKSPACE / OVERVIEW', heading: 'Energy Overview', sub: 'Intelligent air conditioning energy management', icon: LayoutDashboard },
@@ -281,14 +280,11 @@ export default function App() {
 
   return (
     <div className="app-bg cyber-grid relative flex min-h-screen w-full">
-      {/* Global Ambient Snowfall Effect */}
-      <SnowfallOverlay
-        enabled={config.snowEffectEnabled}
-        intensity={config.snowIntensity}
-      />
+      {/* Global Animated AC Airflow Waves Background */}
+      <AirflowWavesBackground />
 
-      {/* Desktop Sidebar — crisp industrial white rail with deep-teal accents */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#D1E9E5] bg-[#FFFFFF] shadow-[4px_0_24px_-16px_rgba(38,58,69,0.1)] lg:flex lg:sticky lg:top-0 lg:h-screen z-30">
+      {/* Desktop Sidebar — translucent icy-cyan glass revealing airflow waves */}
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#087F83]/15 bg-[#d6f2f6]/42 backdrop-blur-xl shadow-[4px_0_24px_-16px_rgba(8,127,131,0.18)] lg:flex lg:sticky lg:top-0 lg:h-screen z-30">
         {/* Energix Brand Mark */}
         <div className="flex items-center gap-3 border-b border-[#D1E9E5] px-5 py-5">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#087F83] shadow-[0_6px_16px_-6px_rgba(8,127,131,0.45)]">
@@ -374,7 +370,7 @@ export default function App() {
             className="absolute inset-0 bg-[#263A45]/35 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative flex h-full w-64 flex-col border-r border-[#D1E9E5] bg-[#FFFFFF] p-4 shadow-2xl">
+          <aside className="relative flex h-full w-64 flex-col border-r border-[#087F83]/20 bg-gradient-to-br from-[#d8f2f9]/92 via-[#d0f0ef]/92 to-[#daf6ed]/92 p-4 shadow-2xl backdrop-blur-xl">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#087F83]">
@@ -419,9 +415,9 @@ export default function App() {
       )}
 
       {/* Main Content Column */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 border-b border-[#D1E9E5] bg-[#FFFFFF]/95 px-4 py-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 border-b border-[#087F83]/15 bg-[#d8f3f7]/40 px-4 py-4 backdrop-blur-xl sm:px-6">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
@@ -445,28 +441,6 @@ export default function App() {
 
             <div className="flex flex-col items-end gap-1.5">
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleUpdateConfig({ snowEffectEnabled: !config.snowEffectEnabled })
-                  }
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
-                    config.snowEffectEnabled
-                      ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
-                      : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B] hover:bg-[#DDF5F1]/60 hover:text-[#087F83]'
-                  }`}
-                  title="Toggle Snowfall Effect"
-                  aria-pressed={config.snowEffectEnabled}
-                >
-                  <Snowflake
-                    className={`h-3.5 w-3.5 ${
-                      config.snowEffectEnabled ? 'text-[#087F83] animate-spin' : 'text-[#64748B]'
-                    }`}
-                    style={config.snowEffectEnabled ? { animationDuration: '9s' } : undefined}
-                  />
-                  <span className="hidden sm:inline">Snow</span>
-                </button>
-
                 <div
                   className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider ${
                     isDemo
@@ -571,7 +545,7 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-[#D1E9E5] bg-[#FFFFFF] px-4 py-5 sm:px-6">
+        <footer className="border-t border-[#087F83]/15 bg-[#d6f2f6]/36 px-4 py-5 backdrop-blur-md sm:px-6">
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
             <span>ENERGIX · INTELLIGENT ENERGY MANAGEMENT</span>
             <span>POWERED BY ESP32-S3</span>
@@ -587,7 +561,7 @@ export default function App() {
               ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
               : toast.tone === 'alert'
               ? 'border-rose-300 bg-rose-50 text-rose-900'
-              : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#263A45]'
+              : 'border-white/60 bg-[#dcf4f7]/80 text-[#263A45]'
           }`}
         >
           {toast.message}

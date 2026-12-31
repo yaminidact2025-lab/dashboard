@@ -4,8 +4,8 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Minus,
-  Snowflake,
   Thermometer,
+  Wind,
 } from 'lucide-react';
 import { Area, AreaChart, ResponsiveContainer } from 'recharts';
 import { computeTrend, getTemperatureState } from '../utils/climateState';
@@ -18,7 +18,7 @@ export default function TemperatureCard({ telemetry, history }) {
   const trend = computeTrend(history, 'temperature');
   const hasTemp = typeof temp === 'number';
 
-  // Background ambient weather canvas (snowflakes / cool cyan breeze / orange heat waves)
+  // Background ambient climate wave canvas (cool cyan airflow / orange heat waves)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -41,14 +41,10 @@ export default function TemperatureCard({ telemetry, history }) {
     window.addEventListener('resize', resize);
 
     const count =
-      state.key === 'cold'
-        ? 46
-        : state.key === 'hot'
+      state.key === 'hot'
         ? 54
         : state.key === 'warm'
         ? 40
-        : state.key === 'cool'
-        ? 30
         : state.key === 'comfort'
         ? 26
         : 0;
@@ -67,37 +63,25 @@ export default function TemperatureCard({ telemetry, history }) {
       tick += 0.028;
       ctx.clearRect(0, 0, width, height);
 
-      if (state.key === 'cold') {
-        for (const p of particles) {
-          p.y += p.speed * 1.15;
-          p.x += Math.sin(tick * 1.2 + p.wobble) * 0.55;
-          if (p.y > height + 8) {
-            p.y = -8;
-            p.x = Math.random() * width;
-          }
+      if (state.key === 'cold' || state.key === 'cool') {
+        const waveCount = state.key === 'cold' ? 4 : 3;
+        for (let w = 0; w < waveCount; w++) {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
-          ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = 7;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-      } else if (state.key === 'cool') {
-        for (const p of particles) {
-          p.x += p.speed * 1.45;
-          p.y += Math.sin(tick + p.wobble) * 0.35;
-          if (p.x > width + 16) {
-            p.x = -16;
-            p.y = Math.random() * height;
+          const baseY = height * (0.24 + w * 0.2);
+          for (let x = 0; x <= width; x += 10) {
+            const wy =
+              baseY +
+              Math.sin(x * 0.025 + tick * (state.key === 'cold' ? 1.8 : 1.2) + w * 1.1) *
+                (state.key === 'cold' ? 7 : 5);
+            if (x === 0) ctx.moveTo(x, wy);
+            else ctx.lineTo(x, wy);
           }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 0.8, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(103, 232, 249, ${p.alpha})`;
-          ctx.shadowColor = '#22d3ee';
-          ctx.shadowBlur = 6;
-          ctx.fill();
-          ctx.shadowBlur = 0;
+          ctx.strokeStyle =
+            state.key === 'cold'
+              ? `rgba(14, 165, 233, ${0.22 + w * 0.04})`
+              : `rgba(8, 145, 178, ${0.18 + w * 0.04})`;
+          ctx.lineWidth = state.key === 'cold' ? 2 : 1.5;
+          ctx.stroke();
         }
       } else if (state.key === 'comfort') {
         for (const p of particles) {
@@ -277,7 +261,7 @@ export default function TemperatureCard({ telemetry, history }) {
               }}
             >
               {state.key === 'cold' ? (
-                <Snowflake className="h-5 w-5 text-sky-600" />
+                <Wind className="h-5 w-5 text-sky-600" />
               ) : (
                 <Thermometer className="h-5 w-5 text-orange-600" />
               )}
@@ -381,7 +365,7 @@ export default function TemperatureCard({ telemetry, history }) {
                 cx="78"
                 cy="78"
                 r={radius}
-                fill="rgba(255, 255, 255, 0.94)"
+                fill="rgba(232, 249, 252, 0.72)"
                 stroke="rgba(15, 118, 110, 0.12)"
                 strokeWidth="10"
                 strokeDasharray={`${circumference * 0.78} ${circumference}`}

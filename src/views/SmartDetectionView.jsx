@@ -146,7 +146,7 @@ export default function SmartDetectionView({
             ].map((item) => (
               <div
                 key={item.name}
-                className="rounded-xl border border-[#D1E9E5] bg-[#FFFFFF] p-3.5 transition hover:border-[#087F83]"
+                className="rounded-xl border border-white/60 bg-white/45 p-3.5 transition hover:border-[#087F83]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate text-[11px] font-semibold text-[#64748B]">

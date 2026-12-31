@@ -6,14 +6,13 @@ import {
   Cpu,
   Radar,
   RefreshCw,
-  Snowflake,
   Wifi,
   Zap,
 } from 'lucide-react';
 import { EXAMPLE_PAYLOAD, RADAR_MODELS } from '../services/sensorService';
 
 const INPUT_CLASS =
-  'rounded-xl border border-[#D1E9E5] bg-[#FFFFFF] px-3 py-2 font-mono text-xs text-[#263A45] outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#DDF5F1]';
+  'rounded-xl border border-[#087F83]/20 bg-white/55 px-3 py-2 font-mono text-xs text-[#263A45] outline-none transition focus:border-[#087F83] focus:ring-2 focus:ring-[#DDF5F1]';
 
 export default function SettingsView({ config, onUpdateConfig, onReconnect, connectionStatus }) {
   const [copied, setCopied] = useState(false);
@@ -82,7 +81,7 @@ export default function SettingsView({ config, onUpdateConfig, onReconnect, conn
                 className={`cursor-pointer rounded-xl border p-4 text-left transition ${
                   active
                     ? 'border-[#087F83] bg-[#DDF5F1]/65 shadow-[0_6px_16px_-10px_rgba(8,127,131,0.3)]'
-                    : 'border-[#D1E9E5] bg-[#FFFFFF] hover:border-[#087F83]/50'
+                    : 'border-white/60 bg-white/40 hover:border-[#087F83]/50'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -320,54 +319,6 @@ export default function SettingsView({ config, onUpdateConfig, onReconnect, conn
               className={INPUT_CLASS}
             />
           </label>
-        </div>
-      </section>
-
-      {/* Ambient Snowfall Effect Settings */}
-      <section className="glass-card rounded-3xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]">
-              <Snowflake className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-[#263A45]">Ambient Snowfall Effect</h3>
-              <p className="text-xs text-[#64748B]">
-                Falling crystalline snowflakes across the dashboard (auto-respects reduced motion)
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {['light', 'medium', 'heavy'].map((level) => {
-              const active = config.snowEffectEnabled && config.snowIntensity === level;
-              return (
-                <button
-                  key={level}
-                  type="button"
-                  onClick={() => onUpdateConfig({ snowEffectEnabled: true, snowIntensity: level })}
-                  className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-semibold capitalize transition ${
-                    active
-                      ? 'border-[#087F83] bg-[#087F83] text-[#FFFFFF] hover:bg-[#066669]'
-                      : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#263A45] hover:bg-[#DDF5F1] hover:text-[#087F83]'
-                  }`}
-                >
-                  {level}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => onUpdateConfig({ snowEffectEnabled: false })}
-              className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                !config.snowEffectEnabled
-                  ? 'border-[#263A45] bg-[#263A45] text-[#FFFFFF]'
-                  : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B] hover:bg-[#DDF5F1] hover:text-[#263A45]'
-              }`}
-            >
-              Off
-            </button>
-          </div>
         </div>
       </section>
 

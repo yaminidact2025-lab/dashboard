@@ -30,8 +30,8 @@ export function getTemperatureState(temp) {
       bgTint: 'rgba(224, 242, 254, 0.5)',
       badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
       warning: temp < 14,
-      warningText: temp < 14 ? 'Low temperature alert — frost risk' : null,
-      description: 'Falling snowflakes & frosty atmosphere',
+      warningText: temp < 14 ? 'Low temperature alert — excessive cooling' : null,
+      description: 'Cool icy-blue airflow & crisp cyan breeze',
     };
   }
   if (temp < 24) {

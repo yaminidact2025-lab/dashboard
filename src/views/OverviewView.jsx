@@ -105,7 +105,7 @@ export default function OverviewView({
                   className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                     isDetected
                       ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
-                      : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
+                      : 'border-white/60 bg-white/45 text-[#64748B]'
                   }`}
                 >
                   {isDetected ? (
@@ -128,7 +128,7 @@ export default function OverviewView({
                     ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
                     : isOffline
                     ? 'border-amber-300 bg-amber-50 text-amber-800'
-                    : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
+                    : 'border-white/60 bg-white/45 text-[#64748B]'
                 }`}
               >
                 {isDetected ? 'ACTIVE' : isOffline ? 'OFFLINE' : 'IDLE'}
@@ -199,7 +199,7 @@ export default function OverviewView({
                       className={`mt-2 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${
                         isDetected
                           ? 'border-[#DDF5F1]/40 bg-[#FFFFFF]/15 text-[#FFFFFF]'
-                          : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#263A45]'
+                          : 'border-white/60 bg-white/45 text-[#263A45]'
                       }`}
                     >
                       <Users className="h-3 w-3" />

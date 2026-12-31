@@ -33,7 +33,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
               key={key}
               type="button"
               onClick={() => onApplyPreset(key)}
-              className="cursor-pointer rounded-lg border border-[#D1E9E5] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-semibold text-[#263A45] transition hover:border-[#087F83] hover:bg-[#DDF5F1] hover:text-[#087F83]"
+              className="cursor-pointer rounded-lg border border-white/60 bg-white/45 px-2.5 py-1 text-[11px] font-semibold text-[#263A45] transition hover:border-[#087F83] hover:bg-[#DDF5F1]/80 hover:text-[#087F83]"
             >
               {preset.label}
             </button>
@@ -70,7 +70,7 @@ export default function DemoControlBar({ telemetry, onPatchTelemetry, onApplyPre
               className="cyber-slider cyber-slider-orange w-full"
             />
             <div className="flex justify-between text-[10px] text-[#64748B]">
-              <span>Snow &lt;18°</span>
+              <span>Cold &lt;18°</span>
               <span>Comfort</span>
               <span>Heat &gt;35°</span>
             </div>

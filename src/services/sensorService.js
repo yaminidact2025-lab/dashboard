@@ -44,8 +44,6 @@ export const DEFAULT_CONFIG = {
   tempAlertThreshold: 32,
   humidityAlertThreshold: 80,
   energyAlertThresholdKwh: 8.5,
-  snowEffectEnabled: true,
-  snowIntensity: 'medium', // 'light' | 'medium' | 'heavy'
 };
 
 export const RADAR_MODELS = [

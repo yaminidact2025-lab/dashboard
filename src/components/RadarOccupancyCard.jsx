@@ -47,7 +47,7 @@ export default function RadarOccupancyCard({
               className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-500 ${
                 isDetected
                   ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
-                  : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
+                  : 'border-white/60 bg-white/45 text-[#64748B]'
               }`}
             >
               <Radar className="h-5 w-5" />
@@ -68,7 +68,7 @@ export default function RadarOccupancyCard({
                 ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
                 : isOffline
                 ? 'border-amber-300 bg-amber-50 text-amber-800'
-                : 'border-[#D1E9E5] bg-[#FFFFFF] text-[#64748B]'
+                : 'border-white/60 bg-white/45 text-[#64748B]'
             }`}
           >
             <span
