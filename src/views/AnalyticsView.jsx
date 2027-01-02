@@ -13,16 +13,16 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { BarChart3, Calendar, DollarSign, Info, TrendingUp, Zap } from 'lucide-react';
+import { BarChart3, Calendar, IndianRupee, Info, TrendingUp, Zap } from 'lucide-react';
 import { buildAnalyticsSeries } from '../services/sensorService';
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#FFFFFF',
-  borderColor: '#D1E9E5',
+  borderColor: '#E5DFF5',
   borderRadius: '12px',
   fontSize: '12px',
-  color: '#263A45',
-  boxShadow: '0 10px 26px rgba(38, 58, 69, 0.12)',
+  color: '#1E1B4B',
+  boxShadow: '0 10px 26px rgba(76, 29, 149, 0.14)',
 };
 
 export default function AnalyticsView({ telemetry, config }) {
@@ -61,8 +61,9 @@ export default function AnalyticsView({ telemetry, config }) {
       unit: 'kWh',
       badge: isDemo ? 'Demo Reading' : hasEnergy ? 'Measured' : 'Offline',
       icon: Zap,
-      ring: 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]',
-      accentText: 'text-[#087F83]',
+      ring: 'border-[#FED7AA] bg-[#FFF7ED] text-[#EA580C]',
+      accentText: 'text-[#EA580C]',
+      badgeStyle: 'border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C]',
     },
     {
       label: 'Peak Usage Window',
@@ -70,8 +71,9 @@ export default function AnalyticsView({ telemetry, config }) {
       unit: '',
       badge: 'Estimated Peak',
       icon: TrendingUp,
-      ring: 'border-orange-200 bg-orange-50 text-orange-600',
-      accentText: 'text-orange-600',
+      ring: 'border-[#DDD6FE] bg-[#F5F3FF] text-[#7C3AED]',
+      accentText: 'text-[#7C3AED]',
+      badgeStyle: 'border-[#DDD6FE] bg-[#F5F3FF] text-[#6D28D9]',
     },
     {
       label: 'Weekly Total',
@@ -79,25 +81,27 @@ export default function AnalyticsView({ telemetry, config }) {
       unit: 'kWh',
       badge: 'Estimated Projection',
       icon: Calendar,
-      ring: 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]',
-      accentText: 'text-[#087F83]',
+      ring: 'border-emerald-200 bg-emerald-50 text-emerald-600',
+      accentText: 'text-emerald-700',
+      badgeStyle: 'border-emerald-200 bg-emerald-50 text-emerald-700',
     },
     {
       label: 'Est. Energy Cost',
       value: hasEnergy ? `${config.currencySymbol}${estTodayCost}` : '--',
       unit: 'today',
       badge: hasEnergy ? `Month: ${config.currencySymbol}${estMonthlyCost}` : 'No data',
-      icon: DollarSign,
-      ring: 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]',
-      accentText: 'text-[#087F83]',
+      icon: IndianRupee,
+      ring: 'border-[#DDD6FE] bg-[#F5F3FF] text-[#7C3AED]',
+      accentText: 'text-[#7C3AED]',
+      badgeStyle: 'border-[#DDD6FE] bg-[#F5F3FF] text-[#6D28D9]',
     },
   ];
 
   return (
     <div className="animate-page-enter flex flex-col gap-5">
       {/* Transparency Banner */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#D1E9E5] bg-[#DDF5F1]/70 px-4 py-3 text-xs text-[#263A45]">
-        <Info className="h-4 w-4 shrink-0 text-[#087F83]" />
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#DDD6FE] bg-[#F5F3FF] px-4 py-3 text-xs text-[#1E1B4B]">
+        <Info className="h-4 w-4 shrink-0 text-[#7C3AED]" />
         <p className="leading-relaxed">
           <strong>Data Provenance:</strong>{' '}
           {isDemo
@@ -120,20 +124,17 @@ export default function AnalyticsView({ telemetry, config }) {
             <div key={item.label} className="glass-card rounded-3xl p-5 overflow-hidden">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-[#64748B]">{item.label}</span>
-                <div className="relative flex h-11 w-11 items-center justify-center">
-                  <div className="absolute inset-0 rounded-full border border-dashed border-[#087F83]/30 animate-orb-spin" />
-                  <div className={`flex h-8 w-8 items-center justify-center rounded-full border ${item.ring}`}>
-                    <Icon className="h-4 w-4" />
-                  </div>
+                <div className={`flex h-9 w-9 items-center justify-center rounded-xl border ${item.ring}`}>
+                  <Icon className="h-4.5 w-4.5" />
                 </div>
               </div>
-              <p className="mt-2 font-mono font-tabular text-2xl font-extrabold text-[#263A45]">
+              <p className="mt-2 font-mono font-tabular text-2xl font-extrabold text-[#1E1B4B]">
                 {item.value}{' '}
                 {item.unit && (
                   <span className={`text-xs font-semibold ${item.accentText}`}>{item.unit}</span>
                 )}
               </p>
-              <span className="mt-2 inline-flex rounded-full border border-[#D1E9E5] bg-[#DDF5F1]/50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#087F83]">
+              <span className={`mt-2 inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${item.badgeStyle}`}>
                 {item.badge}
               </span>
             </div>
@@ -145,17 +146,17 @@ export default function AnalyticsView({ telemetry, config }) {
       <section className="glass-card rounded-3xl p-5 sm:p-6 overflow-hidden">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#087F83]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C3AED]">
               24-Hour Spectrum
             </p>
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#263A45]">
-              <BarChart3 className="h-4.5 w-4.5 text-[#087F83]" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#1E1B4B]">
+              <BarChart3 className="h-4.5 w-4.5 text-[#7C3AED]" />
               Hourly Energy Consumption (kWh)
             </h2>
           </div>
           <div className="flex items-center gap-3 text-[11px] font-semibold">
-            <span className="flex items-center gap-1.5 text-[#087F83]">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#087F83]" />
+            <span className="flex items-center gap-1.5 text-[#7C3AED]">
+              <span className="h-2.5 w-2.5 rounded-sm bg-[#7C3AED]" />
               {isDemo ? 'Demo Active' : 'Measured'}
             </span>
             <span className="flex items-center gap-1.5 text-orange-700">
@@ -168,16 +169,16 @@ export default function AnalyticsView({ telemetry, config }) {
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={series.hourly} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
               <defs>
-                <linearGradient id="hourlyMeas" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#087F83" stopOpacity={0.32} />
-                  <stop offset="95%" stopColor="#DDF5F1" stopOpacity={0.04} />
+                <linearGradient id="hourlyMeasLav" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#7C3AED" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#EDE9FE" stopOpacity={0.04} />
                 </linearGradient>
-                <linearGradient id="hourlyProj" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.26} />
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0.02} />
+                <linearGradient id="hourlyProjOrg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#F97316" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#FED7AA" stopOpacity={0.03} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D1E9E5" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#EDE9FE" />
               <XAxis dataKey="hour" tick={{ fill: '#64748B', fontSize: 11 }} minTickGap={16} />
               <YAxis tick={{ fill: '#64748B', fontSize: 11 }} />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -185,19 +186,19 @@ export default function AnalyticsView({ telemetry, config }) {
                 type="monotone"
                 dataKey="measured"
                 name={isDemo ? 'Demo Active (kWh)' : 'Measured (kWh)'}
-                stroke="#087F83"
+                stroke="#7C3AED"
                 strokeWidth={2.6}
-                fill="url(#hourlyMeas)"
+                fill="url(#hourlyMeasLav)"
                 connectNulls
               />
               <Area
                 type="monotone"
                 dataKey="projected"
                 name="Estimated (kWh)"
-                stroke="#ea580c"
+                stroke="#EA580C"
                 strokeDasharray="6 4"
                 strokeWidth={2.2}
-                fill="url(#hourlyProj)"
+                fill="url(#hourlyProjOrg)"
                 connectNulls
               />
             </AreaChart>
@@ -209,26 +210,26 @@ export default function AnalyticsView({ telemetry, config }) {
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <section className="glass-card rounded-3xl p-5 sm:p-6">
           <div className="mb-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#087F83]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C3AED]">
               Weekly Compare
             </p>
-            <h3 className="text-base font-bold text-[#263A45]">Daily Consumption (kWh)</h3>
+            <h3 className="text-base font-bold text-[#1E1B4B]">Daily Consumption (kWh)</h3>
             <p className="text-xs text-[#64748B]">This week vs. previous week (Estimated model)</p>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series.daily} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                 <defs>
-                  <linearGradient id="dailyThisGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#066669" />
-                    <stop offset="100%" stopColor="#087F83" />
+                  <linearGradient id="dailyThisPurp" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#7C3AED" />
+                    <stop offset="100%" stopColor="#C4B5FD" />
                   </linearGradient>
-                  <linearGradient id="dailyLastGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#64748B" />
-                    <stop offset="100%" stopColor="#D1E9E5" />
+                  <linearGradient id="dailyLastGrn" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#16A34A" />
+                    <stop offset="100%" stopColor="#BBF7D0" />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#D1E9E5" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EDE9FE" />
                 <XAxis dataKey="day" tick={{ fill: '#64748B', fontSize: 11 }} />
                 <YAxis tick={{ fill: '#64748B', fontSize: 11 }} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -236,13 +237,13 @@ export default function AnalyticsView({ telemetry, config }) {
                 <Bar
                   dataKey="thisWeek"
                   name="This Week (kWh)"
-                  fill="url(#dailyThisGrad)"
+                  fill="url(#dailyThisPurp)"
                   radius={[8, 8, 2, 2]}
                 />
                 <Bar
                   dataKey="lastWeek"
                   name="Last Week (kWh)"
-                  fill="url(#dailyLastGrad)"
+                  fill="url(#dailyLastGrn)"
                   radius={[8, 8, 2, 2]}
                 />
               </BarChart>
@@ -252,16 +253,16 @@ export default function AnalyticsView({ telemetry, config }) {
 
         <section className="glass-card rounded-3xl p-5 sm:p-6">
           <div className="mb-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#087F83]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C3AED]">
               Trend Line
             </p>
-            <h3 className="text-base font-bold text-[#263A45]">Weekly Energy vs Baseline</h3>
+            <h3 className="text-base font-bold text-[#1E1B4B]">Weekly Energy vs Baseline</h3>
             <p className="text-xs text-[#64748B]">Multi-week usage trajectory (kWh)</p>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={series.weekly} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#D1E9E5" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EDE9FE" />
                 <XAxis dataKey="week" tick={{ fill: '#64748B', fontSize: 11 }} />
                 <YAxis tick={{ fill: '#64748B', fontSize: 11 }} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
@@ -270,19 +271,19 @@ export default function AnalyticsView({ telemetry, config }) {
                   type="monotone"
                   dataKey="kwh"
                   name="Weekly Usage (kWh)"
-                  stroke="#087F83"
+                  stroke="#7C3AED"
                   strokeWidth={3}
-                  dot={{ r: 5, fill: '#087F83', stroke: '#FFFFFF', strokeWidth: 2 }}
-                  activeDot={{ r: 7, fill: '#066669' }}
+                  dot={{ r: 5, fill: '#7C3AED', stroke: '#FFFFFF', strokeWidth: 2 }}
+                  activeDot={{ r: 7, fill: '#6D28D9' }}
                 />
                 <Line
                   type="monotone"
                   dataKey="baseline"
                   name="Target Baseline"
-                  stroke="#263A45"
+                  stroke="#EA580C"
                   strokeWidth={2}
                   strokeDasharray="6 4"
-                  dot={{ r: 3.5, fill: '#263A45' }}
+                  dot={{ r: 3.5, fill: '#EA580C' }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -293,10 +294,10 @@ export default function AnalyticsView({ telemetry, config }) {
       {/* Monthly Bar Chart */}
       <section className="glass-card rounded-3xl p-5 sm:p-6">
         <div className="mb-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#087F83]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7C3AED]">
             6-Month Forecast
           </p>
-          <h3 className="text-base font-bold text-[#263A45]">Monthly Energy &amp; Estimated Billing</h3>
+          <h3 className="text-base font-bold text-[#1E1B4B]">Monthly Energy &amp; Estimated Billing</h3>
           <p className="text-xs text-[#64748B]">
             kWh usage paired with estimated cost ({config.currencySymbol}/month)
           </p>
@@ -305,25 +306,25 @@ export default function AnalyticsView({ telemetry, config }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={series.monthly} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
               <defs>
-                <linearGradient id="monthKwhGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#066669" />
-                  <stop offset="100%" stopColor="#087F83" />
+                <linearGradient id="monthKwhPurp" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#7C3AED" />
+                  <stop offset="100%" stopColor="#DDD6FE" />
                 </linearGradient>
-                <linearGradient id="monthCostGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#263A45" />
-                  <stop offset="100%" stopColor="#64748B" />
+                <linearGradient id="monthCostOrg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#F97316" />
+                  <stop offset="100%" stopColor="#FED7AA" />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D1E9E5" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#EDE9FE" />
               <XAxis dataKey="month" tick={{ fill: '#64748B', fontSize: 11 }} />
               <YAxis tick={{ fill: '#64748B', fontSize: 11 }} />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
               <Legend wrapperStyle={{ fontSize: '12px' }} />
-              <Bar dataKey="kwh" name="Energy (kWh)" fill="url(#monthKwhGrad)" radius={[8, 8, 2, 2]} />
+              <Bar dataKey="kwh" name="Energy (kWh)" fill="url(#monthKwhPurp)" radius={[8, 8, 2, 2]} />
               <Bar
                 dataKey="estimatedCost"
                 name={`Est. Cost (${config.currencySymbol})`}
-                fill="url(#monthCostGrad)"
+                fill="url(#monthCostOrg)"
                 radius={[8, 8, 2, 2]}
               />
             </BarChart>

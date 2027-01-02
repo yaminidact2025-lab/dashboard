@@ -21,7 +21,7 @@ export default function SmartDetectionView({
         telemetry.temperature > 35
           ? `Critical Heat Alert (${telemetry.temperature.toFixed(1)}°C)`
           : `High Temperature Alert (${telemetry.temperature.toFixed(1)}°C)`,
-      detail: `Exceeds configured threshold of ${config.tempAlertThreshold}°C on SHT31.`,
+      detail: `Exceeds configured threshold of ${config.tempAlertThreshold}°C on SHT31-D.`,
     });
   }
   if (typeof telemetry.humidity === 'number' && telemetry.humidity >= config.humidityAlertThreshold) {
@@ -73,17 +73,17 @@ export default function SmartDetectionView({
         <section className="glass-card rounded-3xl p-5 sm:p-6 xl:col-span-6 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DDD6FE] bg-[#F5F3FF] text-[#7C3AED]">
                 <Cpu className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#263A45]">Hardware Node Health</h2>
+                <h2 className="text-base font-bold text-[#1E1B4B]">Hardware Node Health</h2>
                 <p className="text-xs text-[#64748B]">
                   Connected peripherals reported via ESP32-S3 JSON bus
                 </p>
               </div>
             </div>
-            <span className="rounded-lg border border-[#D1E9E5] bg-[#DDF5F1] px-2.5 py-1 font-mono text-[11px] font-bold text-[#087F83]">
+            <span className="rounded-lg border border-[#DDD6FE] bg-[#F5F3FF] px-2.5 py-1 font-mono text-[11px] font-bold text-[#6D28D9]">
               {telemetry.device_id || (isDemo ? 'ESP32-S3-DEMO' : 'Offline')}
             </span>
           </div>
@@ -98,7 +98,7 @@ export default function SmartDetectionView({
                 ok: isDemo || connectionStatus === 'connected',
               },
               {
-                name: 'SHT31 Temp / Humidity',
+                name: 'SHT31-D Temp / Humidity',
                 value:
                   telemetry.temperature !== null
                     ? `${telemetry.temperature.toFixed(1)}°C / ${telemetry.humidity ?? '--'}%`
@@ -146,7 +146,7 @@ export default function SmartDetectionView({
             ].map((item) => (
               <div
                 key={item.name}
-                className="rounded-xl border border-white/60 bg-white/45 p-3.5 transition hover:border-[#087F83]"
+                className="rounded-2xl border border-[#EDE9FE] bg-[#FAF8FF] p-3.5 transition hover:border-[#C4B5FD]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="truncate text-[11px] font-semibold text-[#64748B]">
@@ -154,14 +154,14 @@ export default function SmartDetectionView({
                   </span>
                   <span
                     className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                      item.ok ? 'bg-[#087F83]' : 'bg-[#D1E9E5]'
+                      item.ok ? 'bg-emerald-500' : 'bg-[#DDD6FE]'
                     }`}
                   />
                 </div>
-                <p className="mt-1.5 font-mono text-sm font-bold text-[#263A45]">{item.value}</p>
+                <p className="mt-1.5 font-mono text-sm font-bold text-[#1E1B4B]">{item.value}</p>
                 <p
                   className={`mt-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                    item.ok ? 'text-[#087F83]' : 'text-amber-700'
+                    item.ok ? 'text-emerald-700' : 'text-amber-700'
                   }`}
                 >
                   {item.status}
@@ -181,22 +181,22 @@ export default function SmartDetectionView({
                 <ShieldAlert className="h-4.5 w-4.5" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#263A45]">Active Intelligence Alerts</h2>
+                <h2 className="text-base font-bold text-[#1E1B4B]">Active Intelligence Alerts</h2>
                 <p className="text-xs text-[#64748B]">
-                  Real-time diagnostics from SHT31, Energy Meter &amp; {config.radarModel}
+                  Real-time diagnostics from SHT31-D, Energy Meter &amp; {config.radarModel}
                 </p>
               </div>
             </div>
-            <span className="rounded-full border border-[#D1E9E5] bg-[#DDF5F1]/60 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#087F83]">
+            <span className="rounded-full border border-[#DDD6FE] bg-[#F5F3FF] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#6D28D9]">
               {activeAlerts.length} active
             </span>
           </div>
 
           {activeAlerts.length === 0 ? (
-            <div className="flex items-center gap-3 rounded-xl border border-[#D1E9E5] bg-[#DDF5F1] p-4 text-sm text-[#263A45]">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#087F83]" />
+            <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-[#1E1B4B]">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
               <div>
-                <p className="font-bold text-[#263A45]">All Systems Nominal</p>
+                <p className="font-bold text-[#1E1B4B]">All Systems Nominal</p>
                 <p className="text-xs text-[#64748B]">
                   Temperature ({tempState.shortLabel}), humidity ({humState.shortLabel}), and energy
                   draw are within configured limits.
@@ -213,7 +213,7 @@ export default function SmartDetectionView({
                       ? 'border-red-200 bg-red-50 text-red-900'
                       : a.severity === 'warning'
                       ? 'border-orange-200 bg-orange-50 text-orange-900'
-                      : 'border-teal-200 bg-teal-50 text-teal-900'
+                      : 'border-[#DDD6FE] bg-[#F5F3FF] text-[#4C1D95]'
                   }`}
                 >
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -229,19 +229,19 @@ export default function SmartDetectionView({
           {/* Event Timeline */}
           <div className="mt-5">
             <h3 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <Activity className="h-3.5 w-3.5 text-teal-600" />
+              <Activity className="h-3.5 w-3.5 text-[#7C3AED]" />
               Recent Detection Event Log
             </h3>
             <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
               {events.length === 0 ? (
-                <p className="rounded-xl border border-teal-900/10 bg-slate-50 p-3 text-xs text-slate-500">
+                <p className="rounded-xl border border-[#EDE9FE] bg-[#FAF8FF] p-3 text-xs text-slate-500">
                   No state transitions recorded yet. Toggle AC or radar presence to log events.
                 </p>
               ) : (
                 events.map((ev) => (
                   <div
                     key={ev.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-teal-900/10 bg-slate-50/90 px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#EDE9FE] bg-[#FAF8FF] px-3 py-2 text-xs"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span
@@ -249,11 +249,11 @@ export default function SmartDetectionView({
                           ev.level === 'alert'
                             ? 'bg-orange-500'
                             : ev.level === 'success'
-                            ? 'bg-teal-600'
-                            : 'bg-sky-500'
+                            ? 'bg-emerald-500'
+                            : 'bg-[#7C3AED]'
                         }`}
                       />
-                      <span className="truncate font-medium text-slate-800">{ev.message}</span>
+                      <span className="truncate font-medium text-[#1E1B4B]">{ev.message}</span>
                     </div>
                     <span className="shrink-0 font-mono text-[10px] text-slate-500">
                       {formatTimeShort(ev.timestamp)}
@@ -265,23 +265,23 @@ export default function SmartDetectionView({
           </div>
         </section>
 
-          {/* Live Telemetry JSON Inspector */}
+        {/* Live Telemetry JSON Inspector */}
         <section className="glass-card rounded-3xl p-5 xl:col-span-5">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Code2 className="h-4.5 w-4.5 text-[#087F83]" />
-              <h3 className="text-base font-bold text-[#263A45]">Live Payload Inspector</h3>
+              <Code2 className="h-4.5 w-4.5 text-[#7C3AED]" />
+              <h3 className="text-base font-bold text-[#1E1B4B]">Live Payload Inspector</h3>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#D1E9E5] bg-[#DDF5F1] px-2 py-0.5 font-mono text-[10px] font-bold text-[#087F83]">
+            <span className="inline-flex items-center gap-1 rounded-md border border-[#DDD6FE] bg-[#F5F3FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#6D28D9]">
               <Radar className="h-3 w-3" />
               JSON
             </span>
           </div>
           <p className="mb-3 text-xs text-[#64748B]">
             Normalized telemetry packet currently driving dashboard visuals. Fields remain{' '}
-            <code className="font-semibold text-[#087F83]">null</code> when hardware is offline.
+            <code className="font-semibold text-[#7C3AED]">null</code> when hardware is offline.
           </p>
-          <pre className="max-h-80 overflow-auto rounded-xl border border-[#D1E9E5] bg-[#263A45] p-4 font-mono text-[11px] leading-relaxed text-[#DDF5F1]">
+          <pre className="max-h-80 overflow-auto rounded-2xl border border-[#2B1D5A] bg-[#1E1740] p-4 font-mono text-[11px] leading-relaxed text-[#EDE9FE]">
             {JSON.stringify(
               {
                 temperature: telemetry.temperature,

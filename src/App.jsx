@@ -8,6 +8,7 @@ import {
   Settings,
   WifiOff,
   X,
+  Zap,
 } from 'lucide-react';
 import {
   createLiveSensorConnection,
@@ -31,7 +32,7 @@ const NAV_ITEMS = [
   { id: 'settings', label: 'Settings', eyebrow: 'WORKSPACE / SETTINGS', heading: 'Settings', sub: 'ESP32-S3 telemetry, radar model & alert limits', icon: Settings },
 ];
 
-const STORAGE_KEY = 'energix_ac_energy_config_v2';
+const STORAGE_KEY = 'energix_ac_energy_config_v3';
 
 function loadConfig() {
   try {
@@ -64,6 +65,7 @@ export default function App() {
   const [events, setEvents] = useState([]);
   const [toast, setToast] = useState(null);
   const [nowTime, setNowTime] = useState(() => new Date());
+  const [citLogoMissing, setCitLogoMissing] = useState(false);
 
   const prevStateRef = useRef(telemetry);
   const toastTimerRef = useRef(null);
@@ -279,21 +281,21 @@ export default function App() {
   });
 
   return (
-    <div className="app-bg cyber-grid relative flex min-h-screen w-full">
-      {/* Global Animated AC Airflow Waves Background */}
+    <div className="app-bg relative flex min-h-screen w-full">
+      {/* Subtle Light-Lavender Ambient Curves */}
       <AirflowWavesBackground />
 
-      {/* Desktop Sidebar — translucent icy-cyan glass revealing airflow waves */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#087F83]/15 bg-[#d6f2f6]/42 backdrop-blur-xl shadow-[4px_0_24px_-16px_rgba(8,127,131,0.18)] lg:flex lg:sticky lg:top-0 lg:h-screen z-30">
-        {/* Energix Brand Mark */}
-        <div className="flex items-center gap-3 border-b border-[#D1E9E5] px-5 py-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#087F83] shadow-[0_6px_16px_-6px_rgba(8,127,131,0.45)]">
-            <span className="text-xl font-black tracking-tight text-[#FFFFFF]">E</span>
+      {/* Desktop Sidebar — Fixed Full-Height Deep Navy-Purple Gradient */}
+      <aside className="sidebar-theme hidden w-64 shrink-0 flex-col border-r border-white/10 shadow-[6px_0_28px_-14px_rgba(22,18,46,0.45)] lg:fixed lg:inset-y-0 lg:left-0 lg:flex z-30">
+        {/* ENERGIX Brand Mark */}
+        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] shadow-[0_8px_20px_-6px_rgba(139,92,246,0.65)]">
+            <Zap className="h-5.5 w-5.5 text-white fill-white" />
           </div>
-          <div>
-            <h1 className="text-sm font-extrabold tracking-wide text-[#263A45]">ENERGIX</h1>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-[#087F83]">
-              AC Energy Monitor
+          <div className="min-w-0">
+            <h1 className="text-base font-extrabold tracking-wide text-white">ENERGIX</h1>
+            <p className="truncate text-[10px] font-medium tracking-wide text-violet-200/80">
+              Smart AC Energy Monitor
             </p>
           </div>
         </div>
@@ -310,42 +312,42 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 className={`group flex cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ${
                   active
-                    ? 'bg-[#087F83] text-[#FFFFFF] shadow-[0_6px_14px_-6px_rgba(8,127,131,0.42)] hover:bg-[#066669]'
-                    : 'text-[#64748B] hover:bg-[#DDF5F1] hover:text-[#087F83]'
+                    ? 'nav-active-gradient text-white'
+                    : 'text-violet-100/80 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <Icon
                   className={`h-4.5 w-4.5 transition-colors ${
-                    active ? 'text-[#FFFFFF]' : 'text-[#087F83]/70 group-hover:text-[#087F83]'
+                    active ? 'text-white' : 'text-violet-300/80 group-hover:text-white'
                   }`}
                 />
                 <span>{item.label}</span>
                 {active && (
-                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#FFFFFF]/90" />
+                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-white" />
                 )}
               </button>
             );
           })}
         </nav>
 
-        {/* Sidebar Connection Footer */}
-        <div className="border-t border-[#D1E9E5] p-4">
-          <div className="rounded-xl border border-[#D1E9E5] bg-[#DDF5F1]/65 p-3.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#263A45]">Data Source</span>
+        {/* Sidebar Data Source Footer */}
+        <div className="border-t border-white/10 p-4">
+          <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 backdrop-blur-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold text-violet-100">Data Source</span>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                   isDemo
-                    ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
                     : connectionStatus === 'connected'
-                    ? 'bg-[#FFFFFF] text-[#087F83] border border-[#D1E9E5]'
-                    : 'bg-rose-100 text-rose-800 border border-rose-200'
+                    ? 'bg-violet-500/25 text-violet-100 border border-violet-300/40'
+                    : 'bg-rose-500/20 text-rose-200 border border-rose-400/35'
                 }`}
               >
-                {isDemo ? 'Demo' : connectionStatus}
+                {isDemo ? 'DEMO' : connectionStatus.toUpperCase()}
               </span>
             </div>
-            <p className="mt-1.5 truncate font-mono text-[10px] text-[#64748B]">
+            <p className="mt-1.5 truncate font-mono text-[10px] text-violet-200/75">
               {isDemo
                 ? 'Interactive Simulator'
                 : config.mode === 'live-ws'
@@ -355,7 +357,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleUpdateConfig({ mode: isDemo ? 'live-ws' : 'demo' })}
-              className="mt-2.5 w-full cursor-pointer rounded-lg border border-[#087F83]/25 bg-[#087F83] px-2.5 py-1.5 text-[11px] font-semibold text-[#FFFFFF] shadow-xs transition hover:bg-[#066669]"
+              className="mt-2.5 w-full cursor-pointer rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] px-2.5 py-2 text-[11px] font-semibold text-white shadow-[0_6px_16px_-8px_rgba(147,51,234,0.65)] transition hover:from-[#6D28D9] hover:to-[#7E22CE]"
             >
               {isDemo ? 'Switch to Live Hardware' : 'Return to Demo Mode'}
             </button>
@@ -367,26 +369,29 @@ export default function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-[#263A45]/35 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#16122E]/50 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative flex h-full w-64 flex-col border-r border-[#087F83]/20 bg-gradient-to-br from-[#d8f2f9]/92 via-[#d0f0ef]/92 to-[#daf6ed]/92 p-4 shadow-2xl backdrop-blur-xl">
-            <div className="mb-5 flex items-center justify-between">
+          <aside className="sidebar-theme relative flex h-full w-64 flex-col border-r border-white/10 p-4 shadow-2xl">
+            <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#087F83]">
-                  <span className="text-base font-black text-[#FFFFFF]">E</span>
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9]">
+                  <Zap className="h-4.5 w-4.5 text-white fill-white" />
                 </div>
-                <span className="text-sm font-extrabold tracking-wide text-[#263A45]">ENERGIX</span>
+                <div>
+                  <span className="block text-sm font-extrabold tracking-wide text-white">ENERGIX</span>
+                  <span className="block text-[9px] text-violet-200/75">Smart AC Energy Monitor</span>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#DDF5F1] hover:text-[#087F83]"
+                className="rounded-lg p-1.5 text-violet-200 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="flex flex-col gap-1.5">
+            <nav className="flex flex-1 flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = activeTab === item.id;
@@ -400,8 +405,8 @@ export default function App() {
                     }}
                     className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                       active
-                        ? 'bg-[#087F83] text-[#FFFFFF] shadow-sm hover:bg-[#066669]'
-                        : 'text-[#64748B] hover:bg-[#DDF5F1] hover:text-[#087F83]'
+                        ? 'nav-active-gradient text-white'
+                        : 'text-violet-100/80 hover:bg-white/10 hover:text-white'
                     }`}
                   >
                     <Icon className="h-4.5 w-4.5" />
@@ -410,61 +415,69 @@ export default function App() {
                 );
               })}
             </nav>
+            <div className="mt-auto rounded-xl border border-white/12 bg-white/[0.06] p-3">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-violet-100">
+                <span>Data Source</span>
+                <span className="text-emerald-300 uppercase">{isDemo ? 'DEMO' : connectionStatus}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  handleUpdateConfig({ mode: isDemo ? 'live-ws' : 'demo' });
+                  setMobileMenuOpen(false);
+                }}
+                className="mt-2 w-full rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#9333EA] px-2.5 py-1.5 text-[11px] font-semibold text-white"
+              >
+                {isDemo ? 'Switch to Live Hardware' : 'Return to Demo Mode'}
+              </button>
+            </div>
           </aside>
         </div>
       )}
 
-      {/* Main Content Column */}
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+      {/* Main Content Column — offset by fixed sidebar width on desktop */}
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col lg:pl-64">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 border-b border-[#087F83]/15 bg-[#d8f3f7]/40 px-4 py-4 backdrop-blur-xl sm:px-6">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 border-b border-[#E5DFF5]/80 bg-[#F7F5FD]/85 px-4 py-4 backdrop-blur-xl sm:px-6">
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83] lg:hidden"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DDD6FE] bg-white text-[#6D28D9] shadow-xs lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#087F83]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7C3AED]">
                   {currentNav.eyebrow}
                 </p>
-                <h2 className="truncate text-xl font-extrabold tracking-tight text-[#263A45] sm:text-2xl">
+                <h2 className="truncate text-xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-2xl">
                   {currentNav.heading}
                 </h2>
                 <p className="hidden text-xs text-[#64748B] sm:block">{currentNav.sub}</p>
               </div>
             </div>
 
-            <div className="flex flex-col items-end gap-1.5">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center gap-4">
+              <div className="flex flex-col items-end gap-1">
                 <div
-                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-xs ${
                     isDemo
-                      ? 'border-amber-200 bg-amber-50 text-amber-800'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                       : connectionStatus === 'connected'
-                      ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                       : 'border-rose-300 bg-rose-50 text-rose-700'
                   }`}
                 >
                   <span className="relative flex h-2 w-2">
                     {(isDemo || connectionStatus === 'connected') && (
-                      <span
-                        className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
-                          isDemo ? 'bg-amber-500' : 'bg-[#087F83]'
-                        }`}
-                      />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                     )}
                     <span
                       className={`relative inline-flex h-2 w-2 rounded-full ${
-                        isDemo
-                          ? 'bg-amber-500'
-                          : connectionStatus === 'connected'
-                          ? 'bg-[#087F83]'
-                          : 'bg-rose-500'
+                        isDemo || connectionStatus === 'connected' ? 'bg-emerald-500' : 'bg-rose-500'
                       }`}
                     />
                   </span>
@@ -474,16 +487,28 @@ export default function App() {
                     ? 'LIVE MONITORING'
                     : connectionStatus.toUpperCase()}
                 </div>
+
+                <div className="flex items-center gap-3 text-[11px] text-[#64748B]">
+                  <span className="font-mono font-semibold text-[#1E1B4B]">{formattedClock}</span>
+                  <span className="hidden sm:inline">{formattedDate}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3 text-[#7C3AED]" />
+                    {formatRelativeTime(telemetry.timestamp)}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex items-center gap-3 text-[11px] text-[#64748B]">
-                <span className="font-mono font-semibold text-[#263A45]">{formattedClock}</span>
-                <span>{formattedDate}</span>
-                <span className="hidden items-center gap-1 sm:inline-flex">
-                  <Clock className="h-3 w-3 text-[#087F83]" />
-                  {formatRelativeTime(telemetry.timestamp)}
-                </span>
-              </div>
+              {/* Exact Uploaded CIT Logo — original yellow circle, colors & proportions preserved */}
+              {!citLogoMissing && (
+                <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E5DFF5] bg-white shadow-md">
+                  <img
+                    src="/cit-logo.png"
+                    alt="Chennai Institute of Technology"
+                    className="h-full w-full object-contain"
+                    onError={() => setCitLogoMissing(true)}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </header>
@@ -510,7 +535,7 @@ export default function App() {
         )}
 
         {/* Active Page View */}
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">
+        <main className="mx-auto w-full max-w-[1320px] flex-1 p-4 sm:p-6">
           {activeTab === 'overview' && (
             <OverviewView
               telemetry={telemetry}
@@ -520,6 +545,7 @@ export default function App() {
               onToggleAc={handleToggleAc}
               onPatchTelemetry={handlePatchTelemetry}
               onApplyPreset={handleApplyPreset}
+              onUpdateConfig={handleUpdateConfig}
               onNavigate={setActiveTab}
             />
           )}
@@ -545,10 +571,12 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-[#087F83]/15 bg-[#d6f2f6]/36 px-4 py-5 backdrop-blur-md sm:px-6">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
-            <span>ENERGIX · INTELLIGENT ENERGY MANAGEMENT</span>
-            <span>POWERED BY ESP32-S3</span>
+        <footer className="mt-4 border-t border-[#E5DFF5] bg-gradient-to-r from-[#F5F2FD]/90 via-[#F8F6FE]/90 to-[#F3EEFC]/90 px-4 py-5 sm:px-6">
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#6B6385]">
+            <span className="font-semibold tracking-[0.08em] text-[#4C3F72]">
+              ENERGIX – SMART AC ENERGY MONITORING &amp; AUTOMATION
+            </span>
+            <span>Chennai Institute of Technology · ESP32-S3 · SHT31-D · HLK-LD2461</span>
           </div>
         </footer>
       </div>
@@ -558,10 +586,10 @@ export default function App() {
         <div
           className={`fixed right-5 bottom-5 z-50 rounded-xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl transition-all ${
             toast.tone === 'success'
-              ? 'border-[#D1E9E5] bg-[#DDF5F1] text-[#087F83]'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
               : toast.tone === 'alert'
               ? 'border-rose-300 bg-rose-50 text-rose-900'
-              : 'border-white/60 bg-[#dcf4f7]/80 text-[#263A45]'
+              : 'border-[#DDD6FE] bg-white text-[#1E1B4B]'
           }`}
         >
           {toast.message}

@@ -4,36 +4,40 @@
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* ENERGIX SaaS Design Tokens */
-  --color-energix-white: #FFFFFF;
-  --color-energix-teal: #087F83;
-  --color-energix-teal-hover: #066669;
-  --color-energix-mint: #DDF5F1;
-  --color-energix-border: #D1E9E5;
-  --color-energix-navy: #263A45;
+  /* ENERGIX Lavender & Royal Purple Design Tokens */
+  --color-energix-bg: #F4F1FC;
+  --color-energix-surface: #FFFFFF;
+  --color-energix-sidebar-start: #171330;
+  --color-energix-sidebar-end: #2B1E58;
+  --color-energix-purple: #7C3AED;
+  --color-energix-purple-bright: #9333EA;
+  --color-energix-purple-soft: #EDE9FE;
+  --color-energix-border: #E5DFF5;
+  --color-energix-navy: #1E1B4B;
   --color-energix-slate: #64748B;
 }
 
 :root {
-  --bg-primary: #c9edf7;
-  --brand-teal: #087F83;
-  --brand-teal-hover: #066669;
-  --mint-soft: #DDF5F1;
-  --heading-navy: #263A45;
-  --text-body: #475569;
-  --card-bg: rgba(232, 250, 252, 0.44);
-  --card-border: rgba(8, 127, 131, 0.18);
-  --shadow-card: 0 10px 32px -12px rgba(8, 127, 131, 0.18), 0 2px 8px rgba(15, 76, 92, 0.06);
-  --shadow-card-hover: 0 16px 38px -14px rgba(8, 127, 131, 0.28), 0 4px 12px rgba(15, 76, 92, 0.09);
+  --bg-primary: #F4F1FC;
+  --brand-purple: #7C3AED;
+  --brand-purple-hover: #6D28D9;
+  --purple-soft: #EDE9FE;
+  --heading-navy: #1E1B4B;
+  --text-body: #64748B;
+  --card-bg: #FFFFFF;
+  --card-border: #E6E0F5;
+  --shadow-card: 0 10px 28px -12px rgba(76, 29, 149, 0.12), 0 2px 6px rgba(30, 27, 75, 0.04);
+  --shadow-card-hover: 0 16px 34px -14px rgba(109, 40, 217, 0.18), 0 4px 12px rgba(30, 27, 75, 0.06);
 }
 
 @layer base {
   html,
   body {
     background:
-      radial-gradient(ellipse 80% 60% at 88% 10%, rgba(34, 211, 238, 0.34) 0%, transparent 62%),
-      radial-gradient(ellipse 75% 60% at 10% 90%, rgba(45, 212, 191, 0.32) 0%, transparent 60%),
-      linear-gradient(135deg, #c9ecf8 0%, #bcece8 36%, #c6f0e3 68%, #d4f3f9 100%);
+      radial-gradient(ellipse 75% 48% at 58% 0%, rgba(167, 139, 250, 0.22) 0%, transparent 64%),
+      radial-gradient(ellipse 60% 48% at 96% 18%, rgba(216, 180, 254, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 15% 96%, rgba(196, 181, 253, 0.18) 0%, transparent 62%),
+      linear-gradient(180deg, #F3EEFC 0%, #F7F5FD 48%, #F2EEFA 100%);
     background-attachment: fixed;
     color: var(--heading-navy);
     font-family: var(--font-sans);
@@ -42,213 +46,61 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(8, 127, 131, 0.35) rgba(201, 237, 247, 0.6);
+    scrollbar-color: rgba(124, 58, 237, 0.28) rgba(244, 241, 252, 0.7);
   }
 }
 
-/* Full-Viewport Soft Icy-Blue, Cyan & Mint-Green Gradient for AC Airflow Waves */
+/* Soft Light-Lavender Main Workspace Background */
 .app-bg {
   background:
-    radial-gradient(ellipse 80% 60% at 90% 10%, rgba(56, 189, 248, 0.32) 0%, transparent 62%),
-    radial-gradient(ellipse 72% 58% at 12% 88%, rgba(45, 212, 191, 0.3) 0%, transparent 60%),
-    radial-gradient(ellipse 58% 44% at 52% 46%, rgba(255, 255, 255, 0.32) 0%, transparent 72%),
-    linear-gradient(135deg, #c6eaf7 0%, #b9eae8 38%, #c4efe3 70%, #d3f2f9 100%);
+    radial-gradient(ellipse 78% 45% at 52% 0%, rgba(167, 139, 250, 0.2) 0%, transparent 66%),
+    radial-gradient(ellipse 58% 45% at 96% 24%, rgba(221, 214, 254, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 48% at 12% 94%, rgba(237, 233, 254, 0.42) 0%, transparent 64%),
+    linear-gradient(180deg, #F3EEFC 0%, #F7F5FD 48%, #F2EEFA 100%);
   background-attachment: fixed;
   min-height: 100vh;
 }
 
-.cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(8, 127, 131, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 127, 131, 0.032) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-/* Frosted Icy-Glass Cards so flowing airflow waves remain clearly visible behind every card */
+/* Clean White & Soft-Purple Elevated Cards */
 .glass-card {
   position: relative;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(218, 246, 249, 0.34) 100%
-  );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  box-shadow:
-    var(--shadow-card),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 0 0 1px rgba(8, 127, 131, 0.09);
+  background-color: #FFFFFF;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-card);
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease,
-    background-color 0.25s ease,
     transform 0.25s ease;
 }
 
 .glass-card:hover {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.6) 0%,
-    rgba(222, 248, 250, 0.42) 100%
-  );
-  border-color: rgba(8, 127, 131, 0.34);
-  box-shadow:
-    var(--shadow-card-hover),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-color: rgba(124, 58, 237, 0.28);
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* Animated AC Airflow Background Keyframes (pure GPU CSS/SVG) */
-@keyframes airflow-drift-rtl {
-  0% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(-25%, -8px, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0px, 0);
-  }
+/* Sidebar Deep Navy-Purple Gradient */
+.sidebar-theme {
+  background: linear-gradient(180deg, #16122E 0%, #1E1740 54%, #2B1D5A 100%);
 }
 
-@keyframes airflow-drift-rtl-diag {
-  0% {
-    transform: translate3d(0, 6px, 0);
-  }
-  50% {
-    transform: translate3d(-25%, -10px, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 6px, 0);
-  }
+/* Active Nav Purple Gradient */
+.nav-active-gradient {
+  background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+  box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.72);
 }
 
-@keyframes airflow-glow-travel {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: 650;
-  }
-}
-
-@keyframes airflow-sheen-sweep {
-  0% {
-    transform: translate3d(18%, -4%, 0) rotate(-14deg);
-    opacity: 0.25;
-  }
-  50% {
-    transform: translate3d(-12%, 4%, 0) rotate(-14deg);
-    opacity: 0.55;
-  }
-  100% {
-    transform: translate3d(18%, -4%, 0) rotate(-14deg);
-    opacity: 0.25;
-  }
-}
-
-.airflow-track {
-  will-change: transform;
-}
-
-.airflow-track-slow {
-  animation: airflow-drift-rtl 36s linear infinite;
-}
-
-.airflow-track-med {
-  animation: airflow-drift-rtl-diag 24s linear infinite;
-}
-
-.airflow-sheen {
-  position: absolute;
-  left: -15%;
-  right: -15%;
-  height: 36vh;
-  filter: blur(42px);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.airflow-sheen-a {
-  top: 8%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.55) 35%,
-    rgba(103, 232, 249, 0.28) 60%,
-    transparent 100%
-  );
-  animation: airflow-sheen-sweep 18s ease-in-out infinite;
-}
-
-.airflow-sheen-b {
-  bottom: 10%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(45, 212, 191, 0.24) 40%,
-    rgba(255, 255, 255, 0.5) 70%,
-    transparent 100%
-  );
-  animation: airflow-sheen-sweep 23s ease-in-out infinite reverse;
-}
-
-.airflow-glow-line {
-  animation: airflow-glow-travel 11s linear infinite;
-}
-
-.airflow-glow-1 {
-  animation-duration: 10.5s;
-}
-
-.airflow-glow-2 {
-  animation-duration: 13.5s;
-  animation-delay: -3.2s;
-}
-
-.airflow-glow-3 {
-  animation-duration: 9.8s;
-  animation-delay: -6.1s;
-}
-
-.airflow-glow-4 {
-  animation-duration: 12.6s;
-  animation-delay: -1.8s;
-}
-
-.airflow-glow-5 {
-  animation-duration: 11.4s;
-  animation-delay: -4.9s;
-}
-
-.airflow-glow-6 {
-  animation-duration: 14.2s;
-  animation-delay: -7.5s;
-}
-
-/* Semantic helper classes powered by CSS variables */
-.btn-primary {
-  background-color: var(--brand-teal);
-  color: #FFFFFF;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--brand-teal-hover);
-}
-
-/* Keyframes (preserved) */
+/* Soft Lavender Subtle Ambient Keyframes */
 @keyframes pulse-ring {
   0% {
-    transform: scale(0.75);
-    opacity: 0.72;
+    transform: scale(0.78);
+    opacity: 0.7;
   }
   70% {
-    transform: scale(1.9);
+    transform: scale(1.75);
     opacity: 0;
   }
   100% {
-    transform: scale(1.9);
+    transform: scale(1.75);
     opacity: 0;
   }
 }
@@ -262,61 +114,14 @@
   }
 }
 
-@keyframes dash-flow {
-  from {
-    stroke-dashoffset: 48;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes heat-wave {
-  0%, 100% {
-    transform: translateY(0) scaleX(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateY(-6px) scaleX(1.06);
-    opacity: 0.72;
-  }
-}
-
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(200%);
-  }
-}
-
-@keyframes louver-breathe {
-  0%, 100% {
-    transform: rotateX(12deg);
-  }
-  50% {
-    transform: rotateX(34deg);
   }
 }
 
@@ -344,48 +149,102 @@
     opacity: 0.55;
   }
   50% {
-    transform: scale(1.05);
-    opacity: 0.95;
+    transform: scale(1.04);
+    opacity: 0.92;
   }
 }
 
 @keyframes ripple-expand {
   0% {
-    transform: scale(0.68);
-    opacity: 0.65;
+    transform: scale(0.72);
+    opacity: 0.6;
   }
   100% {
-    transform: scale(1.38);
+    transform: scale(1.36);
     opacity: 0;
   }
 }
 
+/* Energy Gauge Keyframes (pure CSS + SVG) */
+@keyframes energy-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes energy-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes energy-glow-pulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes energy-spark-travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -465;
+  }
+}
+
+@keyframes energy-spark-flicker {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  18% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0.45;
+  }
+  55% {
+    opacity: 0.95;
+  }
+  72% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes lavender-curve-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-1.5%, 6px, 0);
+  }
+}
+
 .animate-page-enter {
-  animation: page-enter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-radar-sweep {
-  animation: radar-sweep 4s linear infinite;
+  animation: radar-sweep 4.2s linear infinite;
 }
 
 .animate-radar-sweep-idle {
-  animation: radar-sweep 8s linear infinite;
+  animation: radar-sweep 8.5s linear infinite;
 }
 
 .animate-pulse-ring {
-  animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-}
-
-.animate-heat-wave {
-  animation: heat-wave 3s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: float-slow 4s ease-in-out infinite;
-}
-
-.animate-dash-flow {
-  animation: dash-flow 0.9s linear infinite;
+  animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
 .animate-orb-spin {
@@ -393,7 +252,7 @@
 }
 
 .animate-orb-spin-fast {
-  animation: orb-spin 4.5s linear infinite;
+  animation: orb-spin 4.8s linear infinite;
 }
 
 .animate-orb-spin-reverse {
@@ -408,18 +267,69 @@
   animation: ripple-expand 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+.energy-glow-halo {
+  animation: energy-glow-pulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.energy-ring-particles-cw {
+  transform-origin: 110px 110px;
+  animation: energy-spin-cw 8.5s linear infinite;
+  will-change: transform;
+}
+
+.energy-ring-particles-ccw {
+  transform-origin: 110px 110px;
+  animation: energy-spin-ccw 12s linear infinite;
+  will-change: transform;
+}
+
+.energy-arc-rotate {
+  transform-origin: 110px 110px;
+  animation: energy-spin-cw 5.8s linear infinite;
+  will-change: transform;
+}
+
+.energy-spark-orbit {
+  transform-origin: 110px 110px;
+  animation: energy-spin-cw 4.8s linear infinite;
+  will-change: transform;
+}
+
+.energy-spark-travel {
+  animation: energy-spark-travel 3.6s linear infinite;
+}
+
+.energy-spark-flicker {
+  animation: energy-spark-flicker 1.9s ease-in-out infinite;
+}
+
+.energy-spark-flicker-delay {
+  animation: energy-spark-flicker 2.3s ease-in-out infinite;
+  animation-delay: -0.7s;
+}
+
+.energy-spark-flicker-late {
+  animation: energy-spark-flicker 1.7s ease-in-out infinite;
+  animation-delay: -1.1s;
+}
+
+.lavender-curve-drift {
+  animation: lavender-curve-drift 20s ease-in-out infinite;
+}
+
 .font-tabular {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom Range Input (SaaS Teal & Mint) */
+/* Custom Range Inputs (Purple / Orange / Green) */
 input[type="range"].cyber-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 6px;
   border-radius: 9999px;
-  background: var(--mint-soft);
-  border: 1px solid var(--card-border);
+  background: #EDE9FE;
+  border: 1px solid #DDD6FE;
   outline: none;
 }
 
@@ -429,40 +339,47 @@ input[type="range"].cyber-slider::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--brand-teal);
-  box-shadow: 0 2px 8px rgba(8, 127, 131, 0.35);
+  background: #7C3AED;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.38);
   cursor: pointer;
   border: 2px solid #FFFFFF;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 input[type="range"].cyber-slider::-webkit-slider-thumb:hover {
-  background: var(--brand-teal-hover);
-  transform: scale(1.16);
+  background: #6D28D9;
+  transform: scale(1.14);
 }
 
 input[type="range"].cyber-slider-orange::-webkit-slider-thumb {
-  background: #ea580c;
-  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+  background: #EA580C;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.38);
+}
+
+input[type="range"].cyber-slider-green::-webkit-slider-thumb {
+  background: #16A34A;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.38);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-radar-sweep,
   .animate-radar-sweep-idle,
   .animate-pulse-ring,
-  .animate-heat-wave,
-  .animate-float-slow,
-  .animate-dash-flow,
   .animate-orb-spin,
   .animate-orb-spin-fast,
   .animate-orb-spin-reverse,
   .animate-orb-breathe,
   .animate-ripple-expand,
-  .airflow-track-slow,
-  .airflow-track-med,
-  .airflow-sheen-a,
-  .airflow-sheen-b,
-  .airflow-glow-line {
+  .energy-glow-halo,
+  .energy-ring-particles-cw,
+  .energy-ring-particles-ccw,
+  .energy-arc-rotate,
+  .energy-spark-orbit,
+  .energy-spark-travel,
+  .energy-spark-flicker,
+  .energy-spark-flicker-delay,
+  .energy-spark-flicker-late,
+  .lavender-curve-drift {
     animation: none !important;
   }
 }
