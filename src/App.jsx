@@ -460,7 +460,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 sm:gap-5">
               <div className="flex flex-col items-end gap-1">
                 <div
                   className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-xs ${
@@ -500,7 +500,7 @@ export default function App() {
 
               {/* Exact Uploaded CIT Logo — original yellow circle, colors & proportions preserved */}
               {!citLogoMissing && (
-                <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E5DFF5] bg-white shadow-md">
+                <div className="flex h-[64px] w-[64px] sm:h-[74px] sm:w-[74px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white ring-1 ring-[#E5DFF5] shadow-[0_6px_18px_-6px_rgba(30,27,75,0.2)]">
                   <img
                     src="/cit-logo.png"
                     alt="Chennai Institute of Technology"
